@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from src.semantic_handle_refinement import lift,local_arap_candidate
+from src.semantic_handle_refinement import lift,coherent_semantic_candidate
 from src.saved_camera import SavedCameraProjector
 
 
@@ -26,24 +26,7 @@ def test_deformation_requires_independent_windows():
     p=np.random.default_rng(4).normal(size=(100,3))
     decision={'windows':[{'view':0,'polygon':[[0,0],[100,0],[100,100]]}]*2,'handles':[]}
     with pytest.raises(ValueError,match='independent'):
-        local_arap_candidate(p,p,[view()],decision)
-
-
-def test_arap_preserves_unselected_points_and_moves_handles():
-    xy=np.stack(np.meshgrid(np.linspace(-.5,.5,25),np.linspace(-.5,.5,25)),axis=-1).reshape(-1,2)
-    p=np.c_[xy,np.full(len(xy),2.)];target=p.copy()
-    target[:,1]+=np.clip((p[:,0]-.2)/.3,0,1)*.025
-    views=[view(),view()];handles=[]
-    for x,y in [( .25,-.25),(.375,0),(.5,.25)]:
-        index=np.argmin(np.linalg.norm(p[:,:2]-[x,y],axis=1))
-        source_uv=views[0].project(p[index:index+1])[0][0]/512*100
-        target_uv=views[0].project(target[index:index+1])[0][0]/512*100
-        handles.append({'name':'surface','source':{'view':0,'xy':source_uv.tolist()},'target':{'view':0,'xy':target_uv.tolist()}})
-    decision={'windows':[{'view':i,'polygon':[[54.2,39],[61,39],[61,61],[54.2,61]]} for i in [0,1]],'handles':handles}
-    result,report,mask=local_arap_candidate(p,target,views,decision)
-    np.testing.assert_array_equal(result[~mask],p[~mask])
-    assert np.mean(report['handle_error_after']) < np.mean(report['handle_error_before'])
-    assert result.shape==p.shape and np.isfinite(result).all()
+        coherent_semantic_candidate(p,p,[view()],decision)
 
 
 def test_semantic_rigid_core_does_not_form_landmark_spikes():

@@ -92,7 +92,22 @@ interactive Codex tool.
 
 ## Local refinement
 
-For experimental **autonomous semantic refinement** from an archived registered
+The current approved implementation is the v18 semantic refinement policy in
+`scripts/run_semantic_refinement_continuation.py`, using GPT-6 Astra Light.
+It supports rigid pose, uniform similarity, principal-axis length correction
+(with preserved transverse dimensions), and smooth local deformation, selected
+from partial evidence and reviewed for correspondence and structural integrity.
+It retains six-view diagnostics, compact planning history and cross-view
+landmark feedback. GT is used only for offline evaluation.
+
+The approved chainsaw outputs are in
+`workspace/custom2_chainsaw_20261115/refinement_agent_v18/chainsaw/`.
+This validation is a continuation, not evidence of reduced cold-start token
+cost or universal convergence. Exact prompts, method snapshots and artifacts
+are preserved there and recorded in `PROJECT_STATE.md`.
+
+
+For **autonomous semantic refinement** from an archived registered
 case (no annotations, previous plan or per-case feedback):
 
 ```bash

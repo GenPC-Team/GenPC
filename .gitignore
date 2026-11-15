@@ -33,3 +33,14 @@ workspace/**/*.pth
 *.npy
 *.png
 *.pt
+
+# Local dataset assets and generated acquisition manifests (not source).
+/data/aircraft/depth/
+/data/aircraft/gt/
+/data/aircraft/partial/
+/data/aircraft/metadata/
+/data/aircraft/generation_manifest.json
+/data/custom_2/
+/data/kitti/
+/data/scannet/
+/data/waymo/

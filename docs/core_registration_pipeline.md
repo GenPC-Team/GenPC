@@ -310,9 +310,9 @@ Its `copy_manifest.json` maps historical paths to archived files. GT remains
 restricted to offline evaluation. See the package's `RESULTS.md` for current
 metrics, per-sample regressions and mixed-effort comparison limitations.
 
-## Experimental agent-controlled alignment and semantic handles
+## Agent-controlled alignment and semantic handles
 
-`run_semantic_refinement_probe.py` starts at the existing fixed registration.
+`run_semantic_refinement_continuation.py` starts at the existing fixed registration.
 GPT-6 Astra (low / Light) can choose `REFINE_ALIGNMENT`, `DEFORM_REGION`, or
 `KEEP_CURRENT`; actions are not forced to alternate. Alignment uses a proper
 Sim(3) with visible camera/3D correspondence and region-balanced validation.
@@ -320,7 +320,6 @@ For deformation the agent proposes corresponding visible surface landmarks
 and two-view part windows. Numeric tools lift the landmarks and fit a proper
 part motion with a smooth intrinsic attachment transition. Whole-object
 observations, edge strain, connectivity and MLLM review gate adoption.
-The first sparse-handle ARAP experiment was rejected for excessive strain.
 
 Current semantic plans provide separate prior and observed-part windows in
 the same two views. Lifted source and target landmarks are reprojected into

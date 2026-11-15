@@ -1,5 +1,11 @@
 # Active plan
 
+## 2026-11-15 — Approved v18 code cleanup
+
+- Recovery commit: 6a80dbc (approved axial refinement plus current research tooling). Preserve accepted v18 outputs and all experimental assets.
+- Remove superseded semantic probe and unused sparse-handle ARAP implementation; retain active rigid/similarity/axial/RBF operators, sparse registration, scene completion, baselines and ablation tools. Refresh canonical entry-point/model docs and ignore local dataset artifacts.
+- Validation:49 targeted tests passed across refinement, ablation, sparse registration and scene completion; six active solver/validation bodies AST-identical to recovery commit apart from one unused import. git diff --check passed. Recovery commit pushed; second cleanup publication follows. Earlier entries below are experiment history; current approved chainsaw is refinement_agent_v18, not the original run.
+
 ## 2026-11-15 — Custom2 chainsaw (complete)
 
 - Verified45°/15° input1758 points; complete mainline100k, four baseline predictions and seven bpy panels. Astra-low cap8 resumed after3, stopped at7 with5 accepted local updates. Frozen offline CD/EMD×100=1.300753/2.223390 (3 repeats). Artifacts workspace/custom2_chainsaw_20261115; final_verification.json and summary.json complete. No GT used for inference. Rich orange/yellow/black/silver texture retained.

@@ -76,8 +76,8 @@
   preference, 2026-11-06). This applies to prior interpretation/review and
   refinement planning/review. Preserve historical GPT-6 Sol run metadata.
 - The current validated route is saved-camera depth → Codex Image Gen semantic
-  completion → GPT-6 Sol prior review → RMBG transparent Pixal3D input →
-  fixed Pixal--MoGe--partial registration → GPT-6 Sol geometric refinement →
+  completion → GPT-6 Astra Light prior review → RMBG transparent Pixal3D input →
+  fixed Pixal--MoGe--partial registration → GPT-6 Astra Light geometric refinement →
   continuous observation fusion. Ground truth is used only for offline metrics.
 - Qwen-Image-Edit-2511 and Nunchaku are an optional local backup, not a
   dependency of the accepted Redwood10 route. If used, their paths are

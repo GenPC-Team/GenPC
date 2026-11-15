@@ -1,12 +1,10 @@
-"""Experimental semantic 2D handles lifted to visible 3D, with local ARAP.
+"""Semantic 2D handles lifted to visible 3D for reviewed part motion.
 
 The MLLM supplies corresponding observed/prior surface landmarks and two
 part windows. It never predicts a numeric 3D transform. No category rules.
 """
 import numpy as np
-from scipy import sparse
 from scipy.spatial import cKDTree
-from scipy.sparse.linalg import splu
 from matplotlib.path import Path as Polygon
 from PIL import Image, ImageDraw
 from src.zbuffer import zbuffer_depth_with_indices
@@ -59,68 +57,12 @@ def lift(point,points,views):
     return int(visible[best]),float(dist[best])
 
 
-def local_arap_candidate(prior,partial,views,decision,fraction=1.):
-    if len(decision['windows'])!=(1 if decision.get('_single_view_ablation') else 2) or len({w['view'] for w in decision['windows']})!=(1 if decision.get('_single_view_ablation') else 2):
-        raise ValueError('two independent part windows required')
-    if not 3<=len(decision['handles'])<=5:raise ValueError('three to five surface handles required')
-    mask=np.ones(len(prior),bool)
-    for window in decision['windows']:
-        vi=int(window['view']);poly=np.asarray(window['polygon'],float)
-        if not 0<=vi<len(views) or poly.ndim!=2 or poly.shape[1]!=2 or len(poly)<3 or not np.isfinite(poly).all() or np.any((poly<0)|(poly>100)):
-            raise ValueError('invalid part window')
-        uv,_=views[vi].project(prior)
-        mask &= Polygon(poly/100*512).contains_points(uv,radius=3)
-    if mask.sum()<50:raise ValueError(f'part contains only {mask.sum()} points; insufficient surface support')
-    if mask.all():raise ValueError('part covers the whole carrier; retain an external attachment or use a global tool')
-    sources=[];targets=[];snap=[]
-    for h in decision['handles']:
-        a,da=lift(h['source'],prior,views);b,db=lift(h['target'],partial,views)
-        if not mask[a]:raise ValueError('source handle lies outside the selected part')
-        sources.append(a);targets.append(partial[b]);snap.append([da,db])
-    sources=np.asarray(sources);targets=np.asarray(targets)
-    if len(np.unique(sources))!=len(sources):raise ValueError('duplicate source handles')
-    diag=np.linalg.norm(np.ptp(prior,axis=0))
-    if np.linalg.norm(targets-prior[sources],axis=1).max()>.25*diag:raise ValueError('handle displacement exceeds local bound')
-    # Spatially uniform graph nodes plus exact control slots, preserving all output slots.
-    cell=np.floor((prior-prior.min(axis=0))/(diag/65)).astype(int)
-    _,ids=np.unique(cell,axis=0,return_index=True)
-    if len(ids)>7000:ids=ids[np.linspace(0,len(ids)-1,7000,dtype=int)]
-    ids=np.unique(np.r_[ids,sources]);rest=prior[ids];active=mask[ids]
-    graph,_,_=local_surface_graph(rest,neighbours=12,edge_ratio=2.5)
-    # Keep every disconnected unconstrained node well posed.
-    rows,cols=graph.nonzero();weights=graph.data
-    lap=sparse.diags(np.asarray(graph.sum(axis=1)).ravel())-graph
-    anchor=np.where(active,.02,100.)
-    hi=np.searchsorted(ids,sources);anchor[hi]=100.
-    goals=rest.copy();goals[hi]=rest[hi]+fraction*(targets-rest[hi])
-    solver=splu((lap+sparse.diags(anchor)).tocsc());x=rest.copy()
-    edges=rest[rows]-rest[cols];rotations=np.tile(np.eye(3),(len(rest),1,1))
-    for _ in range(15):
-        covariance=np.zeros((len(rest),3,3))
-        np.add.at(covariance,rows,weights[:,None,None]*(x[rows]-x[cols])[:,:,None]*edges[:,None,:])
-        u,_,vt=np.linalg.svd(covariance);sign=np.ones((len(rest),3));sign[:,-1]=np.sign(np.linalg.det(u@vt))
-        rotations=(u*sign[:,None,:])@vt
-        edge_rhs=.5*np.einsum('nij,nj->ni',rotations[rows]+rotations[cols],edges)*weights[:,None]
-        rhs=np.zeros_like(rest);np.add.at(rhs,rows,edge_rhs)
-        x=solver.solve(rhs+anchor[:,None]*goals)
-    # Blend local rigid transforms, not a raw displacement field. Outside stays exact.
-    dist,nn=cKDTree(rest).query(prior[mask],k=4)
-    w=1/np.maximum(dist,diag*1e-5)**2;w/=w.sum(axis=1,keepdims=True)
-    transformed=np.einsum('nkij,nkj->nki',rotations[nn],prior[mask,None]-rest[nn])+x[nn]
-    result=prior.copy();result[mask]=np.sum(w[:,:,None]*transformed,axis=1)
-    fullgraph,_,_=local_surface_graph(prior,neighbours=12,edge_ratio=1.85)
-    activegraph=fullgraph.multiply(mask[:,None]).maximum(fullgraph.multiply(mask[None,:]))
-    strain=edge_strain(prior,result,activegraph)
-    return result,{'source_ids':sources.tolist(),'target_positions':targets.tolist(),'snap_pixels':snap,'part_points':int(mask.sum()),'fraction':fraction,'strain':strain,'handle_error_before':np.linalg.norm(prior[sources]-targets,axis=1).tolist(),'handle_error_after':np.linalg.norm(result[sources]-targets,axis=1).tolist(),'maximum_motion_ratio':float(np.linalg.norm(result-prior,axis=1).max()/diag)},mask
-
-
 def coherent_semantic_candidate(prior,partial,views,decision,fraction=1.,protected_ids=None, *, allow_scale=False, axial=False):
     """Fit one proper part motion from semantic surface pairs, taper intrinsically.
 
     Whole-part rigidity prevents isolated landmark spikes. Transition extent
     follows requested motion magnitude on the surface graph, not a category.
     """
-    from scipy.sparse.csgraph import dijkstra
     from scipy.spatial.transform import Rotation
     from src.coherent_local_refinement import fit_rigid,geodesic_rigid_warp
     if len(decision['windows'])!=(1 if decision.get('_single_view_ablation') else 2) or len({w['view'] for w in decision['windows']})!=(1 if decision.get('_single_view_ablation') else 2):
