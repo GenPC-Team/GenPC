@@ -150,9 +150,10 @@ def render_diagnostic_board(
     partial: np.ndarray, carrier: np.ndarray, projectors, path: Path,
     *, focus_points: np.ndarray | None = None,
     depth_reference_points: np.ndarray | None = None,
+    allow_single_view: bool = False,
 ) -> Path:
     """Show partial, complete prior, and overlay separately under identical cameras."""
-    if len(projectors) not in (4, 6):
+    if len(projectors) not in ((1, 4, 6) if allow_single_view else (4, 6)):
         raise ValueError("a GPT diagnostic board requires four or six cameras")
     rows = (len(projectors) + 1) // 2
     size = 320
@@ -161,7 +162,7 @@ def render_diagnostic_board(
     font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
     font = ImageFont.truetype(font_path, 17) if Path(font_path).is_file() else ImageFont.load_default()
     small_font = ImageFont.truetype(font_path, 14) if Path(font_path).is_file() else ImageFont.load_default()
-    board = Image.new("RGB", (size * 6, (size + header) * rows + footer), "white")
+    board = Image.new("RGB", (size * (3 if len(projectors)==1 else 6), (size + header) * rows + footer), "white")
     draw = ImageDraw.Draw(board)
     for view, projector in enumerate(projectors, start=1):
         observed = _mask(partial, projector)

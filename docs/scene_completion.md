@@ -30,7 +30,16 @@ uses a fixed 5-pixel erosion to suppress unreliable MoGe boundary points; a
 thin mask that would become too small safely falls back to its un-eroded mask.
 
 The wrapper saves perspective Camera-1 metadata (`camera.pth` and `point_uv.npy`)
-for this scene-MoGe frame. It does not save or complete a depth image. Pixal's
+for this scene-MoGe frame. It does not save or complete a depth image.
+Scene `point_uv.npy` uses a **bottom-left** origin because the camera emits
+`x/z, -y/z`. The scene dispatcher passes `--point-uv-origin bottom-left`
+explicitly through registration workers; it must never infer this known
+convention from silhouette overlap. Near-symmetric masks can give slightly
+higher overlap after an incorrect vertical flip, leading to nearly 180-degree
+bridge rotations. Resume rejects bridge caches with an incompatible recorded
+UV origin. Object-route defaults remain unchanged.
+
+Pixal's
 input is a separate square semantic image, so its native MoGe observation is
 **camera 2**, not the scene-MoGe camera. The scene route therefore retains the
 minimal two-camera bridge: foreground-support transfer provides indexed

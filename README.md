@@ -100,12 +100,12 @@ CUDA_VISIBLE_DEVICES=0 /home/chenrui/miniconda3/envs/genpc/bin/python \
   scripts/run_semantic_refinement_continuation.py \
   --case-dir workspace/astra_final/custom/wolf \
   --output-dir workspace/autonomous_refinement/custom10/wolf \
-  --autonomous --views 6 --rounds 32
+  --autonomous --views 6 --rounds 3 --dataset custom
 ```
 
 Use a fresh output directory; `--resume` continues the same run from its own
 saved state. `--rounds` is the total round ceiling, including completed rounds,
-not an additional number of rounds. The current dataset suite allows 32 rounds and
+not an additional number of rounds. New Custom/Custom2 runs use at most **3 total rounds**, including resumes (2026-11-15 user preference). Pass `--dataset custom` or `--dataset custom2` for nonstandard directory names. No automatic budget extension applies to these datasets. This limits iterative deformation; it is not a guaranteed per-action displacement bound. Historical accepted runs remain unchanged. Other datasets allow 32 rounds and
 can stop earlier after an evidence-based completion audit. In the current
 experiment, budget-exhausted runs receive a common continuation to 64 total
 rounds after their first checkpoint is archived under `budget_tranches/`.
@@ -232,3 +232,18 @@ write experiments into the accepted archive):
 The historical offline comparison runner requires its old baseline geometry.
 After cleanup, use the preserved per-case comparison tables; the old point clouds
 are intentionally not retained. New inference never reads those metrics.
+
+### Synthetic single-view partial scans
+
+For a new GLB, `scripts/resample_custom_nonorthogonal_partials.py` accepts
+`--sample-spec label:azimuth:elevation:seed`. To simulate a low-resolution
+depth acquisition, add `--scan-resolution 128`: each pixel contributes its
+first surface intersection, retaining all valid measurements. Occluded and
+back-facing surfaces remain absent, and the resulting point count depends on
+visible occupancy. This option overrides `--partial-count`; it does not
+randomly discard measurements. Without it, the existing Custom sampling
+behavior is unchanged. Run `scripts/prepare_custom_saved_camera_inputs.py`
+to form inference depth from the saved partial and camera. The source mesh
+and complete GT are for dataset construction/offline evaluation only.
+
+For an explicitly expanded Custom/Custom2 refinement budget, pass both `--rounds 8 --custom-round-limit 8` to `scripts/run_semantic_refinement_continuation.py`. The default cap remains3; resumed rounds count toward the total, and the conservative deformation policy remains enabled.

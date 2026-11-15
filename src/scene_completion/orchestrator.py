@@ -174,5 +174,7 @@ def registration_command(
         "--sample-workers", str(int(sample_workers)),
     ]
     if bridge_only:
-        command.append("--bridge-only")
+        # SceneMoGeCamera emits x/z, -y/z: its saved UV is bottom-left.
+        # Silhouette support cannot disambiguate this for symmetric objects.
+        command.extend(("--bridge-only", "--point-uv-origin", "bottom-left"))
     return command, root / "logs" / "registration.log"

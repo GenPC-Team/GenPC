@@ -1,5 +1,12 @@
 # GenPC++ object completion method
 
+The separate RGB scene wrapper is documented in `scene_completion.md`.
+Its `SceneMoGeCamera` produces bottom-left-origin UV coordinates; scene
+bridge dispatch explicitly supplies that convention instead of using the
+object route's silhouette-based auto inference. This avoids vertical
+correspondence reversal on near-symmetric silhouettes without changing the
+object pipeline defaults.
+
 This document describes the current four-stage object pipeline. A partial
 point cloud and its acquisition camera are inference inputs. Ground truth,
 CD, EMD, and sample-specific score thresholds never enter generation,
@@ -12,6 +19,14 @@ interpretation/review and refinement planning/review, as requested on 2026-11-05
 Existing validated experiments retain their recorded GPT-6 Sol provenance.
 
 ## 1. Prior Generation Agent and semantic completion
+
+Depth interpretation first records supported region geometry (surface width,
+attachment, terminal contour and depth ordering), then assigns semantic parts.
+Ambiguous identities must stay out of definite pose instructions. Review treats
+the earlier interpretation as a fallible hypothesis and independently checks
+these regions against the depth; foreground overlap alone cannot validate a
+replacement of a broad surface by a narrow part. This prompt policy is being
+validated on the Custom2 run; it is not a guarantee of semantic correctness.
 
 The partial scan is projected into a depth raster with saved camera
 parameters and point-to-pixel mapping. If the acquisition camera is already
@@ -410,7 +425,7 @@ stronger proposals from both operators are rejected. A proposed stop with no
 actionable inventory entries is checked by a separate review call to the same
 model. It can request reassessment with concrete part/view evidence. Exhausting
 the iteration budget is recorded separately from adequate fit or uncertain
-residuals. The current Custom, KITTI, Waymo and Aircraft suite has a shared
+residuals. As of2026-11-15, new Custom/Custom2 runs have a3-round total ceiling, including resumes; they do not receive automatic continuation to32/64. Custom planning also prefers small supported local corrections, preserves natural prior proportions under uncertain evidence, and must not compensate for fewer rounds with larger edits. This reduces iterative deformation opportunities without imposing a new per-action displacement ratio. Historical Custom results keep their original budgets. The historical Custom, KITTI, Waymo and Aircraft suite used a shared
 32-round ceiling, extended from eight rounds without adding human hints or
 GT feedback. Resuming retains
 the original fixed reference and its own decision history; `--rounds` counts
@@ -482,3 +497,22 @@ The copy manifest maps historical absolute-path provenance to archived files.
 The source archive is immutable; use the suite runner with `--source-root`
 and a fresh `--output-root` for new experiments. Original baseline point
 clouds were removed at user request; comparison metrics are retained.
+
+### Refinement part-motion contract
+The refinement planner explicitly separates rigid part pose from intrinsic shape error and records structural invariants. Rigid-pose proposals only use coherent rigid part motion; a failed proposal cannot silently fall back to RBF deformation. Shape correction requires separately stated observed evidence and explicitly chooses its preferred authorized solver. An exact rigid-core check uses numerical tolerance, not a material strain threshold. Review includes the frozen initial registered shape and cumulative fixed-slot rigid-fit residuals to expose progressive distortion; attachments outside the rigid core still require visual inspection. The policy is category-independent and under validation on a fresh chainsaw run; registration is unchanged.
+
+For rigid parts, the planner also selects free rigid motion or fixed-pivot rotation. Fixed-pivot mode uses a separately declared visible prior attachment as a stationary pivot hypothesis (legacy plans may use their first source landmark) and fits a proper rotation to distal correspondences without scale or translation at the pivot. Ambiguous attachment evidence requires replanning/stopping. This provides an executable alternative when the reviewer detects a stretched mounting transition.
+
+Evidence-supported shape correction tries uniform part similarity before flexible RBF. Lifted landmark pair distances and rigid/similarity fitting residuals inform planning, subject to semantic correspondence uncertainty. A rigid-pose contract still cannot use scale or flexible deformation. Synthetic diagnostic views are projections of one scan, not additional observations.
+
+The pivot need not be observed in the partial; it is explicitly a prior-derived hypothesis and is kept separate from true surface correspondences. Review must evaluate its plausibility. Free translation remains available when the attachment itself is misplaced.
+
+Refinement efficiency (v16): the planner selects the first local solver explicitly (rigid, uniform similarity, or flexible RBF) according to observed error. Rigid-pose authorization remains rigid-only. Planning history preserves every outcome, candidate review and structural invariant; only the latest two rounds retain full numerical/correspondence evidence. Full disk traces and repeat/exhaustion guards remain unchanged. This is prompt compression, not a reduced geometric quality gate.
+
+Refinement correspondence feedback (v17): failed cross-view landmarks receive up to three nearby front-visible alternatives satisfying all declared windows within the existing 15-pixel lifting radius. They are hypotheses for semantic verification, never automatic repairs or permission to expand windows. Original validity gates remain unchanged. Lifted landmark pair distances and rigid/similarity residuals are exposed before solving, with explicit invalid-correspondence flags; this supports earlier pose-versus-size diagnosis without GT. Full before/after review remains mandatory.
+
+Chainsaw validation: v17 improves partial-to-refined mean distance from0.0270100 (v16) to0.00823886 and fused mean from0.0244600 to0.00538440. Seven updates occur within eight rounds; extension to a16-round cap stops at10 without further geometry change. Recorded input+output tokens increase from605925 (v16 final) to862604 (v17 eight rounds), and1006588 including continuation. Thus correspondence-aware feedback improves this sample’s fit, but reduced total token use and cross-category generalization are not yet established.
+
+Axial correction (v18, under validation): shape_change plans may explicitly select axial. A principal axis estimated from the selected core defines a positive one-axis stretch, jointly fitted with proper rotation and optional translation to the lifted correspondences. Transverse scales remain one; fixed-pivot mode keeps the declared mounting point stationary. Ambiguous principal axes and rank-deficient pose/scale fits are rejected. Rigid-pose plans cannot authorize this operator. Intrinsic attachment transitions and other affected structure remain subject to existing regional, integrity and visual review. This is category-independent and uses no GT.
+
+V18 continuation validation: autonomous planning selected axial corrections in rounds12 and13, reducing partial-to-refined mean by19.6% and fused mean by29.5% versus v17 at the same inputs. Stops at14 under cap16; four extra rounds cost323038 input+output tokens. This validates added corrective capability on the continuation, not fewer cold-start rounds or lower token cost across categories. Existing v17 outputs are retained.

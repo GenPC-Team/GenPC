@@ -14,6 +14,9 @@
   `/home/chenrui/miniconda3/envs/genpc/bin/python`; verify the path on other
   machines before running. Use `python -m pip` through that interpreter.
 
+## Refinement Budget
+- New Custom and Custom2 runs use at most3 total refinement rounds, including resumes; no automatic extension. Pass `--dataset custom` or `--dataset custom2` to the continuation runner. Preserve accepted historical results.
+
 ## Command Convention
 - Install packages into `genpc`, not `base`.
 - Run project scripts with the explicit `genpc` interpreter above.

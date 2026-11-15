@@ -126,6 +126,7 @@ def _manifest(args: argparse.Namespace) -> dict[str, object]:
             "coarse_basin_recovery": bool(args.coarse_basin_recovery),
             "sample_workers": int(args.sample_workers),
             "bridge_only": bool(args.bridge_only),
+            "point_uv_origin": getattr(args, "point_uv_origin", "auto"),
         },
     }
 
@@ -162,6 +163,8 @@ def _parallel_child_command(args: argparse.Namespace, *, sample: str, status: Pa
         command.append("--no-coarse-basin-recovery")
     if args.bridge_only:
         command.append("--bridge-only")
+    if getattr(args, "point_uv_origin", "auto") != "auto":
+        command.extend(("--point-uv-origin", args.point_uv_origin))
     if getattr(args, "sparse_observation", False):
         command.append("--sparse-observation")
     if not args.resume:
@@ -247,6 +250,8 @@ def main() -> None:
         ),
     )
     parser.add_argument("--resume", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--point-uv-origin", choices=("auto", "top-left", "bottom-left"), default="auto",
+                        help="Explicit UV convention for bridge-only scene runs; default preserves object behavior.")
     parser.add_argument("--in-process", action=argparse.BooleanOptionalAction, default=True,
                         help="Reuse imports between fixed stages; --no-in-process restores subprocess execution.")
     parser.add_argument("--sample-workers", type=int, default=1,
@@ -258,6 +263,8 @@ def main() -> None:
     parser.add_argument("--sparse-observation", action="store_true",
                         help="Add a sparse camera-anchored candidate and conservative observed-only selection.")
     args = parser.parse_args()
+    if args.point_uv_origin != "auto" and not args.bridge_only:
+        parser.error("explicit --point-uv-origin currently requires --bridge-only")
     if args.sparse_observation and args.bridge_only:
         raise ValueError("--sparse-observation is an object registration option; incompatible with --bridge-only")
     if args.camera1_search_points < 3:
@@ -348,6 +355,9 @@ def main() -> None:
                         "pixal_partial_micro_refinement", {}
                     )
                     bridge_ready = not bool(prior_refinement.get("enabled", True))
+            if bridge_ready and args.point_uv_origin != "auto":
+                cached_origin = json.loads(bridge_info.read_text()).get("point_uv_contract", {}).get("resolved_origin") if bridge_info.is_file() else None
+                bridge_ready = cached_origin == args.point_uv_origin
             if not bridge_ready:
                 bridge_command = [
                     python, "scripts/run_pixal_moge_two_camera_bridge.py",
@@ -357,6 +367,7 @@ def main() -> None:
                     "--pixal-prior", str(paths["prior"]), "--partial-camera", str(paths["camera"]),
                     "--saved-view-image", str(paths["semantic"]), "--output-dir", str(paths["bridge"]),
                     "--device", "cpu",
+                    "--point-uv-origin", args.point_uv_origin,
                 ]
                 if args.bridge_only:
                     # The bridge itself is the necessary Camera-2 -> Camera-1

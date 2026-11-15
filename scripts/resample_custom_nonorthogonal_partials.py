@@ -119,7 +119,9 @@ def _fit_camera_distance(vertices: np.ndarray, rotation: np.ndarray, focal: floa
     def span(distance: float) -> float:
         depth = transformed[:, 2] + distance
         pixels = focal * transformed[:, :2] / depth[:, None]
-        return float(np.ptp(pixels, axis=0).max())
+        # The projected bbox can be offset from the optical axis. Fit both
+        # extremes, not just its width, so asymmetric appendages stay in frame.
+        return float(2.0 * np.abs(pixels).max())
 
     while span(high) > target_span:
         high *= 2.0
@@ -133,9 +135,9 @@ def _fit_camera_distance(vertices: np.ndarray, rotation: np.ndarray, focal: floa
 
 
 def _raycast_partial(mesh: trimesh.Trimesh, spec: SampleSpec,
-                     required_hits: int) -> tuple[np.ndarray, np.ndarray, dict[str, object]]:
+                     required_hits: int, scan_resolution: int | None = None) -> tuple[np.ndarray, np.ndarray, dict[str, object]]:
     rotation, eye_direction = _camera_rotation(spec.azimuth_degrees, spec.elevation_degrees)
-    for resolution in (1024, 1536, 2048):
+    for resolution in ((scan_resolution,) if scan_resolution else (1024, 1536, 2048)):
         focal = 0.5 * (resolution - 1) / math.tan(math.radians(FOV_DEGREES) * 0.5)
         distance = _fit_camera_distance(mesh.vertices, rotation, focal, resolution)
         extrinsic = np.eye(4, dtype=np.float64)
@@ -153,7 +155,7 @@ def _raycast_partial(mesh: trimesh.Trimesh, spec: SampleSpec,
         rays = scene.create_rays_pinhole(intrinsic, extrinsic, resolution, resolution)
         hit_distance = scene.cast_rays(rays)["t_hit"].numpy()
         valid = np.isfinite(hit_distance)
-        if int(valid.sum()) >= required_hits:
+        if int(valid.sum()) >= (1 if scan_resolution else required_hits):
             ray_values = rays.numpy()
             hits = ray_values[..., :3][valid] + ray_values[..., 3:][valid] * hit_distance[valid, None]
             depth = np.zeros((resolution, resolution), dtype=np.float32)
@@ -175,7 +177,8 @@ def _raycast_partial(mesh: trimesh.Trimesh, spec: SampleSpec,
                 "point_uv_origin": "top-left",
             }
             return hits.astype(np.float64), depth, camera
-    raise RuntimeError(f"{spec.label}: fewer than {required_hits} ray hits at 2048 px")
+    raise RuntimeError(f"{spec.label}: no hits at {scan_resolution} px" if scan_resolution
+                       else f"{spec.label}: fewer than {required_hits} ray hits at 2048 px")
 
 
 def _write_depth(path: Path, depth: np.ndarray) -> None:
@@ -227,7 +230,7 @@ def _update_sample_record(root: Path, glb_root: Path, spec: SampleSpec, camera: 
     record["category"] = spec.label.replace("_", " ")
     record["source_glb"] = str((glb_root / f"{spec.label}.glb").resolve())
     record["camera"] = camera
-    record["partial_points"] = int(partial_count)
+    record["partial_points"] = int(camera.get("partial_points", partial_count))
     record["resampled_partial"] = {
         "view": "fixed non-orthogonal pinhole",
         "seed": spec.seed,
@@ -265,7 +268,7 @@ def _update_collection_manifests(root: Path, glb_root: Path,
             gt = next((root / spec.directory / "gt_data").glob("*_gt.ply"))
             item["source_glb"] = str((glb_root / f"{spec.label}.glb").resolve())
             item["camera"] = camera
-            item["partial_points"] = int(partial_count)
+            item["partial_points"] = int(camera.get("partial_points", partial_count))
             outputs = item.setdefault("outputs", {})
             outputs.update({"gt": str(gt.resolve()), "partial": str(partial.resolve()),
                             "depth_npy": str(depth_npy.resolve()), "depth_png": str(depth_png.resolve()),
@@ -288,7 +291,7 @@ def _update_collection_manifests(root: Path, glb_root: Path,
             item["source_glb"] = str((glb_root / f"{spec.label}.glb").resolve())
             construction = item.setdefault("dataset_construction", {})
             construction.update({"partial": "single visible-surface scan via fixed non-orthogonal Open3D pinhole",
-                                 "partial_points": int(partial_count), "sensor_camera": camera["eye"],
+                                 "partial_points": int(camera.get("partial_points", partial_count)), "sensor_camera": camera["eye"],
                                  "sensor_fov_deg": FOV_DEGREES, "sensor_resolution": camera["image_size"],
                                  "visible_surface_points": camera["visible_surface_points"]})
             outputs = item.setdefault("outputs", {})
@@ -358,11 +361,15 @@ def main() -> None:
     )
     parser.add_argument("--partial-count", type=int, default=DEFAULT_POINT_COUNT,
                         help="Number of observed surface points per partial scan.")
+    parser.add_argument("--scan-resolution", type=int,
+                        help="Optional physical square depth-sensor resolution; keep every first-hit pixel, without random thinning. Overrides --partial-count.")
     parser.add_argument("--gt-count", type=int, default=DEFAULT_POINT_COUNT,
                         help="Number of normalized complete points saved for offline evaluation.")
     args = parser.parse_args()
     if args.partial_count <= 0 or args.gt_count <= 0:
         raise ValueError("--partial-count and --gt-count must be positive")
+    if args.scan_resolution is not None and args.scan_resolution < 8:
+        parser.error("--scan-resolution must be at least 8")
     requested = [_parse_sample_spec(value) for value in args.sample_spec]
     if args.samples:
         selected = [spec for spec in SPECS if spec.label in args.samples]
@@ -379,9 +386,15 @@ def main() -> None:
     for spec in selected:
         mesh = _normalised_mesh(args.glb_root / f"{spec.label}.glb")
         _write_ground_truth(args.root, spec, mesh, args.gt_count)
-        hits, depth, camera = _raycast_partial(mesh, spec, args.partial_count)
-        indices = np.random.default_rng(spec.seed).choice(len(hits), args.partial_count, replace=False)
-        points = hits[indices]
+        hits, depth, camera = _raycast_partial(mesh, spec, args.partial_count, args.scan_resolution)
+        if args.scan_resolution:
+            points = hits
+            camera["sampling_policy"] = "all first-hit pixels on a regular depth-sensor grid; no random thinning"
+        else:
+            indices = np.random.default_rng(spec.seed).choice(len(hits), args.partial_count, replace=False)
+            points = hits[indices]
+            camera["sampling_policy"] = "random subset of visible high-resolution ray hits"
+        camera["partial_points"] = len(points)
         _write_outputs(args.root, args.glb_root, spec, points, depth, camera)
         if args.mirror_root is not None:
             if mirror_glb_root is None:

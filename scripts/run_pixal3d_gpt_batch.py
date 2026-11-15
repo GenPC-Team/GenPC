@@ -391,7 +391,7 @@ def main() -> None:
         image = Image.open(processed_path).convert("RGBA")
         started = time.time()
         print(f"[Generate] {sample_id} at {args.resolution}", flush=True)
-        meshes, (_, _, actual_resolution) = pipeline.run(
+        meshes, (shape_latent, texture_latent, actual_resolution) = pipeline.run(
             image,
             camera_params=camera,
             seed=args.seed,
@@ -403,6 +403,11 @@ def main() -> None:
             pipeline_type=f"{args.resolution}_cascade",
             max_num_tokens=49_152,
         )
+        # CuMesh allocates outside PyTorch's caching allocator. Release the
+        # unused diffusion latents and cached blocks before its remeshing work.
+        del shape_latent, texture_latent
+        gc.collect()
+        torch.cuda.empty_cache()
         geometry = export_result(
             pipeline,
             meshes[0],

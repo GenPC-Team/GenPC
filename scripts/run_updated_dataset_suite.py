@@ -295,12 +295,13 @@ def main():
             commands = []
             environment = {**os.environ, 'CUDA_VISIBLE_DEVICES': gpu,
                            'OPENBLAS_NUM_THREADS':'1', 'OMP_NUM_THREADS':'1'}
+            round_budget=min(args.rounds,3) if case['dataset'] in {'custom','custom2','custom_2','custom10'} else args.rounds
             done = report and report['status'] in FINISHED and (
-                report['status']=='agent_stopped_no_actionable_issue' or len(report['trace'])>=args.rounds)
+                report['status']=='agent_stopped_no_actionable_issue' or len(report['trace'])>=round_budget)
             if not done:
                 command = [sys.executable, str(ROOT/'scripts/run_semantic_refinement_continuation.py'),
                            '--case-dir', str(out.resolve()), '--output-dir', str(refinement.resolve()),
-                           '--autonomous', '--views','6','--rounds',str(args.rounds)]
+                           '--autonomous', '--views','6','--rounds',str(round_budget),'--dataset',case['dataset']]
                 if refinement.exists():
                     command.append('--resume')
                 commands.append(command)

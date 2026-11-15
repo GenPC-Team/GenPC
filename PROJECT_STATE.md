@@ -11942,3 +11942,89 @@ independent semantic quality evidence. 7 KITTI and 10 Waymo sparse proposals
 were selected; others retain their mainline registration. Earlier candidate
 regressions are kept as ablations. No refinement/fusion rerun was performed.
 This is implementation validation, not a newly user-approved baseline.
+
+## 2026-11-08 — Custom8 textured comparison accepted
+- User said “不错” about the eight comparison panels under
+  /data/project/cr/CompAgent/comparison/custom/<sample>/comparison.png.
+- Inputs, exact sources and hashes: comparison/custom/manifest.json and
+  each sample's source.json; textured ours source: ours/texture_source.json.
+- Models/checkpoints: baseline receipt.json and shared sources.json.
+  Original semantic-generation model, full prompt/negative prompt and generation
+  settings: UNKNOWN in this comparison record; do not infer exact reproducibility.
+- Postprocessing: unchanged accepted fused XYZ, preserved Pixal RGB; shared
+  orthographic views (30,20), (120,20), 12000-point display sampling seed 6145.
+- User approved panels; preserve them. Requested new seven-row paper figure
+  uses second view for fox, drill, hydra, helicopter, airplane, wolf, skeleton.
+
+## 2026-11-08 — cartoon_fox paper paradigm figure
+- User described the three-row figure as “还行” and requested a different Gaussian rendering angle. Preserve the three-row structure and three-arrow agent loops; camera-thumbnail changes are authorized.
+- Output: `/data/project/cr/6a9d3c13ef7497da3b2b55b5/figs/paradigm_comparison/compagent_paradigm_comparison.{pdf,svg,png}`; generator and asset provenance in that directory. Output files now incorporate the requested camera revision.
+- Input thumbnails: `comparison/custom/paper_figure/easy3d_sphere4/cartoon_fox_{Input,AdaPoinTr,ComPC,Ours}.png`. Gaussian checkpoint: `comparison/custom/cartoon_fox/ComPC/optimization/zscomplete_data_model.ply`.
+- No generative model run for the figure. Prompt/negative prompt, seed, steps, CFG, scheduler: not applicable. Historical asset generation prompt/model: UNKNOWN; figure does not establish exact reproducibility of the underlying experiments.
+- New camera rendering: existing ComPC Gaussian checkpoint, native diff_gaussian_rasterization, 768×768, azimuth 120°, elevation 20°, FOV 40°, white background. No geometry edits or new registration. Figure exports through matplotlib; original point-cloud thumbnails preserved.
+
+## 2026-11-12 12:19 UTC — Sketchfab hydra/helicopter camera choices accepted
+
+- User approved the view choices only: `hydra_creature` azimuth 60°, elevation 18° ("60这个角度就不错") and `light_helicopter` azimuth 120°, elevation 18° ("120不错"). Preserve these cameras across all seven methods in each row unless the user requests a change. This is not an approval of all methods' geometry or the final whole figure.
+- Exact input paths for view comparison: `/data/project/cr/CompAgent/comparison/blender_rendering/sketchfab/data/hydra_creature/input.npz`, `/data/project/cr/CompAgent/comparison/blender_rendering/sketchfab/data/hydra_creature/GT.npz`, `/data/project/cr/CompAgent/comparison/blender_rendering/sketchfab/data/light_helicopter/input.npz`, `/data/project/cr/CompAgent/comparison/blender_rendering/sketchfab/data/light_helicopter/GT.npz`. All seven source NPZs per case and their original provenance are listed in `comparison/blender_rendering/sketchfab/data_manifest.json`.
+- Exact rendered output paths: `/data/project/cr/CompAgent/comparison/blender_rendering/sketchfab/renders/hydra_creature/input.png`, `/data/project/cr/CompAgent/comparison/blender_rendering/sketchfab/renders/hydra_creature/GT.png`, `/data/project/cr/CompAgent/comparison/blender_rendering/sketchfab/renders/light_helicopter/input.png`, `/data/project/cr/CompAgent/comparison/blender_rendering/sketchfab/renders/light_helicopter/GT.png`. Paper figure: `/data/project/cr/CompAgent/comparison/blender_rendering/sketchfab/output/sketchfab_blender_comparison.pdf` and `/data/project/cr/CompAgent/comparison/blender_rendering/sketchfab/output/sketchfab_blender_comparison.png`; per-method output paths and hashes are in its `layout_manifest.json`.
+- Render model: Blender 4.5.3 `bpy`/Cycles discrete point spheres, source `/data/project/cr/CompAgent/comparison/blender_rendering/sketchfab/render.py`; model checkpoint/transformer: not applicable. Positive prompt and negative prompt: not applicable (no image generation). Resolution 1400×1400, 128 Cycles samples, shared orthographic camera per case, no denoising. No seed, diffusion steps, CFG, scheduler, or resize policy apply to Cycles rendering; paper composition resizes panels to 600×600. Exact radius, lighting, shading, rotation, and per-case framing are in `camera_settings.json` and `renders/render_manifest.json`.
+- Postprocessing: shared rigid rotation/translation for display, white alpha compositing and 600 px panel resize for figure only. No geometry edits, RMBG, MoGe, Hunyuan, FreeReg, ICP, or coordinate flips. Older camera settings and figure are backed up in `comparison/blender_rendering/sketchfab/previous_views_20261112/`. Source generation history may have `UNKNOWN` parameters in earlier experiment records; this camera approval does not establish exact reproducibility of those upstream results.
+
+## 2026-11-12 — Ultron acquisition view approved
+
+- Sample: ultron_figurine. User approved upper-right view in `/data/project/cr/CompAgent/workspace/custom2_ultron_20261112/source/acquisition_candidates.png`: azimuth 135 degrees, elevation 15 degrees. Preserve this acquisition direction without asking again.
+- Input: `/data/project/cr/CompAgent/data/custom_2/marvel ultron.glb`; copied source `/data/project/cr/CompAgent/workspace/custom2_ultron_20261112/source/ultron_figurine.glb`.
+- Preview: deterministic trimesh/pyrender mesh rendering; no generative model/checkpoint, prompt or negative prompt (not applicable). Four 512px panels, 50-degree FOV, camera distance 1.5, ambient 0.8, directional intensity 2, EGL. Mesh centered by bounding box and divided by longest extent. Preview seed not applicable.
+- Partial generation: shared Custom Open3D pinhole sampler, 2048 observed points, seed 614512; GT 16384 points offline only. Depth inference rerasterized from sparse partial only; camera fitted by shared Custom framing rule. Final generated depth/semantic output not yet approved.
+
+- Acquisition update: user requested true partial-scan appearance instead of random thinning. Same approved 135°/15° camera now uses a 128×128 regular pinhole first-hit scan, retaining all 3076 measurements. GT remains 16384; obsolete random-thinned prior interpretation discarded before any image generation. Exact files under `workspace/custom2_ultron_20261112/dataset/ultron_figurine/partial_data/single_scan/`; validation in `scan_validation.json`. This input revision is requested, not yet user-approved output.
+
+## 2026-11-12 — Ultron user-confirmed part identity
+
+- Sample `ultron_figurine`; user states “左边那块是披风”. This approves the semantic identity of the broad lower-left depth region only, not any generated candidate.
+- Input: `/data/project/cr/CompAgent/workspace/custom2_ultron_20261112/ultron_figurine/inputs/camera/ultron_figurine/depth.png`; partial: `/data/project/cr/CompAgent/workspace/custom2_ultron_20261112/dataset/ultron_figurine/partial_data/single_scan/ultron_figurine_partial.ply`. Preserve the cape identity when interpreting this scan.
+- Acquisition: 128×128 regular first-hit pinhole, azimuth135/elevation15, 50° FOV, 3076 points; 512×512 partial-derived depth, zbuffer splat2 and local closing/inpainting. No generative model, checkpoint, prompt, negative prompt, CFG, scheduler or seed applies to this user annotation. Exact next model interpretation uses `gpt-6-astra`, reasoning `low`, and is recorded in `prior_agent/depth_interpretation_raw.json`; semantic candidate outputs are not approved.
+
+## 2026-11-14 — Teaser visual draft direction accepted
+- User described the Image Gen teaser as “还可以”; retain the left three-paradigm schematic direction and explore all custom_2 cases on the right.
+- Approved style reference: `/data/project/cr/.codex/generated_images/01a1bac4-cb8d-7902-af8e-1f7b88ac4671/exec-efa343c1-829f-41ce-8415-320bd68a8248.png`.
+- Inputs: paper `figs/paradigm_comparison/output_two_views/preview.png` and attachment `fe6a1681-ba20-4ff2-b4c2-f66eb68aed3a/codex-clipboard-37ba6609-4af1-4414-bdd0-70fd5262bbaa.png`. Built-in Image Gen, model/checkpoint UNKNOWN. Full prompt retained in conversation tool call, not copied in this record: UNKNOWN. Negative prompt, seed, steps, guidance, scheduler UNKNOWN; not exactly reproducible.
+- Style approval only; generated point clouds are concept art, not accepted experimental renderings. Preserve original draft. New request authorizes multi-case layout variants.
+
+## 2026-11-14 — Teaser left-panel design approved
+- User explicitly approved “非常好 就用这个当左边的图”. Preserve `/data/project/cr/.codex/generated_images/01a1bac4-cb8d-7902-af8e-1f7b88ac4671/exec-c7dc50a3-c3f6-4aa4-8e46-7235a30505ef.png` as accepted left-panel design: synthetic pairs -> supervised training; frozen diffusion guidance loop; two agent review loops.
+- Input: text-only Image Gen prompt in conversation; no image reference. Built-in Image Gen model/checkpoint UNKNOWN. Full prompt and negative prompt UNKNOWN in this record; seed, steps, CFG, scheduler UNKNOWN. Not exactly reproducible. Output is a layout illustration, not experimental evidence.
+- User authorizes combining this left panel with existing four-case comparison on right. Preserve approved composition and icon placement.
+
+## 2026-11-15 06:18 UTC — Sketchfab five-row paper figure preference
+- Sample ID: Sketchfab figure cases `cartoon_fox`, `hydra_creature`, `light_helicopter`, `single_engine_airplane`, `tyrannosaurus_rex_skeleton`. User prefers the pre-color figure and requests removal of `handheld_power_drill` for the teaser.
+- Exact accepted-version outputs (archived after the later row replacement request): `/data/project/cr/CompAgent/comparison/blender_rendering/sketchfab/previous_five_row_precolor_20261115/output/sketchfab_blender_comparison.png` and `/data/project/cr/CompAgent/comparison/blender_rendering/sketchfab/previous_five_row_precolor_20261115/output/sketchfab_blender_comparison.pdf`; its `figure_cases.json`, `figure_panel_overrides.json`, and `output/layout_manifest.json` are in that archive. The pre-color six-row figure is under `previous_color_prior_20261114/output/`; colored alternatives are archived under `previous_with_drill_20261115/output/` and `previous_color_five_row_20261115/output/`.
+- Inputs: the original 1400×1400 bpy/Cycles panel PNGs listed by the archived layout manifest, with five Ours panels under `previous_color_prior_20261114/renders/`. Historical pre-color visualization PLYs are under `previous_color_prior_20261114/comparison_sources/`; baseline panel sources and camera settings remain under `comparison/blender_rendering/sketchfab/`.
+- Historical point-cloud model name/path, checkpoint/transformer path, full generation prompt, full negative prompt, seed, steps, CFG/guidance scale, scheduler, and backend: UNKNOWN in the archived figure provenance; underlying point-cloud generation is not exactly reproducible from this entry. No model was run for this figure edit.
+- Figure generation: 600×600 cells, 70 px header, 4200×3070 final PNG at 300 DPI, NimbusRoman-Bold vector PDF headings. Original source panels were rendered with bpy/Cycles at 1400×1400 and 128 samples. White alpha compositing and Lanczos resize; no new RMBG, MoGe, Pixal, Hunyuan, FreeReg, registration, ICP, coordinate flip, geometry or color edit. Five-row PNG is pixel-identical to the pre-color six-row PNG with the drill row removed.
+- User approval scope: use the preferred earlier visual style for this paper comparison and reserve drill for the teaser. On 2026-11-15 the user requested replacing rows 3–4 with axe, hammer, and gramophone; the new six-row figure is active, while fox, hydra, and skeleton retain these original panel hashes and views.
+
+
+## 2026-11-15 — Chainsaw acquisition view approved
+
+- Sample chainsaw; user approved bottom-right of `/data/project/cr/CompAgent/workspace/custom2_chainsaw_20261115/source/chainsaw_foreshortened_candidates.png`: azimuth30°, elevation15°. Preserve this acquisition view unless explicitly changed by user. Approval covers camera only, not future completion.
+- Input `/data/project/cr/CompAgent/data/custom_2/chainsaw.glb`; copied source `/data/project/cr/CompAgent/workspace/custom2_chainsaw_20261115/source/chainsaw.glb`. Exact preview script `workspace/custom2_chainsaw_20261115/preview_foreshortened.py`.
+- Deterministic trimesh/pyrender mesh preview: centered bbox/longest extent normalization,512px panels,50° FOV, camera distance1.5, ambient0.8, directional light2, EGL. No generative model/checkpoint, positive/negative prompt, seed, steps, guidance or scheduler applies. No RMBG/MoGe/registration or geometry edits in this preview. Package/library versions UNKNOWN; exact preview bitwise reproducibility not established.
+- Requested data revision:128px regular first-hit scan, seed614551 for16384GT offline only; partial-to-depth512px uses saved camera and partial-only splatting/filling. Outputs will be canonical data/custom_2/chainsaw and mirrored workspace/custom2_chainsaw_20261115/dataset/chainsaw. Previous330° scan not approved; replace inference inputs consistently.
+
+## 2026-11-15 — Chainsaw acquisition changed by user
+- User explicitly replaces approved30°/15° with upper-left45°/15° in attachment /data/project/cr/.codex/attachments/837281ea-8956-4361-a80d-2e2c1161de48/codex-clipboard-c8401734-9bde-4b4a-bcae-c21471368c7f.png. Camera-only approval; rich natural semantic colors still requested. This supersedes the preceding30° camera restriction.
+- Source /data/project/cr/CompAgent/data/custom_2/chainsaw.glb; preview script workspace/custom2_chainsaw_20261115/preview_acquisition.py. Deterministic pyrender/trimesh512px panels, FOV50°, distance1.5, centered bbox/longestextent normalization, ambient0.8, directional2, EGL. No model/checkpoint, positive/negative prompt, seed, steps, guidance or scheduler for preview; libraryversions UNKNOWN. No postprocessing beyond rendering. Future partial128px first-hit, GT16384 offline-only seed614551,512px partial-only depth. New canonical data/custom_2/chainsaw and mirrored dataset/chainsaw; future generation not yet approved.
+
+## 2026-11-15 — User-approved chainsaw axial-refinement final (v18)
+- Approval: “非常好非常好 这就是我要的效果”; preserve this exact geometry, texture and overlay. Do not overwrite approved outputs or change their generation/registration settings without asking.
+- Exact outputs: /data/project/cr/CompAgent/workspace/custom2_chainsaw_20261115/refinement_agent_v18/chainsaw/fusion/observation_anchored_fused_100k.ply; /data/project/cr/CompAgent/workspace/custom2_chainsaw_20261115/refinement_agent_v18/chainsaw/fusion/observation_anchored_fused_100k_pixal_texture.ply; /data/project/cr/CompAgent/workspace/custom2_chainsaw_20261115/refinement_agent_v18/chainsaw/fusion/final_red_partial_blue.ply; refinement /data/project/cr/CompAgent/workspace/custom2_chainsaw_20261115/refinement_agent_v18/chainsaw/refinement/selected_100k.ply.
+- Inputs: /data/project/cr/CompAgent/workspace/custom2_chainsaw_20261115/chainsaw/inputs/partial/chainsaw.ply; /data/project/cr/CompAgent/workspace/custom2_chainsaw_20261115/chainsaw/inputs/camera/chainsaw/depth.png; /data/project/cr/CompAgent/workspace/custom2_chainsaw_20261115/chainsaw/candidate_00.png; source /data/project/cr/CompAgent/data/custom_2/chainsaw.glb. Camera45°/15°.
+- Models: prior/refinement MLLM gpt-6-astra reasoning low; Image Gen model/checkpoint UNKNOWN; Pixal3D models/Pixal3D and models/Pixal3D-weights, exact selected checkpoint/transformer UNKNOWN; MoGe models/moge-2-vitl/model.pt; RMBG models/RMBG-2.0. Not exactly reproducible due to UNKNOWN backend generation fields.
+- Full Image Gen prompt (verbatim):
+这是一个链锯模型扫描出来的深度图。用 Image Gen 将图1补全成一张完整的链锯模型图，遵循深度图可见部分的深度、轮廓约束，背景为纯白色。 链锯保持左上工作端、右下后握柄的斜侧姿态：唯一导板从机身左侧向左略上、向远处伸出，圆钝尖端在左，机身较近。保留上方环状结构、左前侧向下弯曲的窄带和底部短突起；后握柄连接机身右下并在右端圆弧闭合。 仅一块导板及其外围链条；勿把上方环状轮廓补成额外导板。 呈机身侧面斜视，导板工作端朝左并向远处伸出。 图1可见部分约位于画幅横向32%–91%、纵向28%–75%；保持其原位置和尺度，缺失部分仍自然补全。黑色扫描缺口不是物体上的洞；请生成连续自然的表面，不要复制点云颗粒纹理。
+配色自然丰富：橙红色与暖黄色机壳分区，深炭黑橡胶把手及护框，银灰钢制导板锯链，少量深灰机械细节。材质层次清晰，不要全灰或单色；颜色变化不能改变深度图约束的形状、朝向、遮挡和位置。
+- Negative prompt (verbatim): No separate negative prompt; constraints embedded in full prompt.
+- Parameters: native1254×1254; same-canvas audit512; Image Gen seed/steps/CFG/scheduler UNKNOWN. Refinement6 diagnostic views, resumed v17 at round10, v18 cap16 stopped14, accepted axial rounds12/13. Full planner/reviewer prompts and numerical parameters preserved in /data/project/cr/CompAgent/workspace/custom2_chainsaw_20261115/refinement_agent_v18/chainsaw/refinement round directories and method snapshots.
+- Postprocess: RMBG transparent Pixal input, Pixal/MoGe registration reused frozen original, semantic refinement with intrinsic transitions, continuous observation fusion,100000 carrier points and Pixal texture. Exact registration flips/configuration recorded in /data/project/cr/CompAgent/workspace/custom2_chainsaw_20261115/refinement_agent_v18/chainsaw/registration; not reconstructed here. Offline GT excluded from inference.

@@ -125,3 +125,57 @@ def test_large_component_is_not_rejected_by_point_fraction(name):
     assert report['affected_points']>.45*len(points)
     assert np.isfinite(result).all()
     assert np.mean(report['handle_error_after'])<np.mean(report['handle_error_before'])
+
+
+def test_fixed_pivot_outside_moving_core_stays_fixed():
+    from src.semantic_handle_refinement import coherent_semantic_candidate
+    xy=np.stack(np.meshgrid(np.linspace(-.5,.5,25),np.linspace(-.5,.5,25)),axis=-1).reshape(-1,2)
+    p=np.c_[xy,np.full(len(xy),2.)];pivot=np.array([0.,0.,2.])
+    angle=.08;r=np.array([[np.cos(angle),-np.sin(angle),0],[np.sin(angle),np.cos(angle),0],[0,0,1]])
+    target=(p-pivot)@r.T+pivot;v=view();handles=[]
+    for x,y in [(.25,-.25),(.375,.125),(.5,.25)]:
+        i=np.argmin(np.linalg.norm(p[:,:2]-[x,y],axis=1))
+        handles.append({'name':'surface','source':{'view':0,'xy':(v.project(p[i:i+1])[0][0]/512*100).tolist()},'target':{'view':0,'xy':(v.project(target[i:i+1])[0][0]/512*100).tolist()}})
+    d={'windows':[{'view':i,'polygon':[[54.2,39],[61,39],[61,61],[54.2,61]]} for i in [0,1]],'handles':handles,'attachment_motion':'fixed_pivot','pivot_source':[{'view':0,'xy':[50.,50.]}]}
+    result,report,active=coherent_semantic_candidate(p,target,[v,v],d,.5)
+    assert report['attachment_displacement']<1e-12
+    ids=report['source_ids'];np.testing.assert_allclose(np.linalg.norm(result[ids[1:]]-result[ids[0]],axis=1),np.linalg.norm(p[ids[1:]]-p[ids[0]],axis=1),atol=1e-10)
+    np.testing.assert_array_equal(result[~active],p[~active])
+
+
+def test_alternatives_never_reveal_occluded_surface_or_move_far():
+    from src.correspondence_feedback import visible_window_alternatives
+    p=np.array([[0,0,2.],[0,0,3.],[.04,0,2.],[.8,0,2.]])
+    windows=[{'view':0,'polygon':[[49,49],[61,49],[61,51],[49,51]]}]
+    result=visible_window_alternatives({'view':0,'xy':[50,50]},p,[view()],windows)
+    assert {x['point_id'] for x in result} == {0,2}
+    assert all(x['snap_pixels']<=15 for x in result)
+
+
+def test_alternatives_require_every_window_and_do_not_mutate_input():
+    from copy import deepcopy
+    from src.correspondence_feedback import visible_window_alternatives
+    p=np.array([[0,0,2.],[.04,0,2.]])
+    windows=[{'view':0,'polygon':[[49,49],[51,49],[51,51],[49,51]]},
+             {'view':1,'polygon':[[70,70],[80,70],[80,80],[70,80]]}]
+    original=deepcopy(windows)
+    assert visible_window_alternatives({'view':0,'xy':[50,50]},p,[view(),view()],windows)==[]
+    assert windows==original
+
+
+def test_axial_candidate_preserves_width_and_stationary_mount():
+    from src.semantic_handle_refinement import axial_semantic_candidate
+    xy=np.stack(np.meshgrid(np.linspace(-1,1,81),np.linspace(-.1,.1,11)),axis=-1).reshape(-1,2)
+    p=np.c_[xy,np.full(len(xy),2.)];target=p.copy();target[:,0]*=1.2
+    v=view();handles=[]
+    for x,y in [(.2,-.06),(.5,.04),(.9,-.02)]:
+        i=np.argmin(np.linalg.norm(p[:,:2]-[x,y],axis=1))
+        handles.append({'name':'surface','source':{'view':0,'xy':(v.project(p[i:i+1])[0][0]/512*100).tolist()},
+                        'target':{'view':0,'xy':(v.project(target[i:i+1])[0][0]/512*100).tolist()}})
+    d={'windows':[{'view':i,'polygon':[[50.5,47],[72,47],[72,53],[50.5,53]]} for i in [0,1]],
+       'handles':handles,'attachment_motion':'fixed_pivot','pivot_source':[{'view':0,'xy':[50,50]}]}
+    q,report,active=axial_semantic_candidate(p,target,[v,v],d)
+    assert np.isclose(report['axial_scale'],1.2,atol=1e-6)
+    assert report['attachment_displacement']<1e-10
+    np.testing.assert_allclose(q[:,1:],p[:,1:],atol=1e-8)
+    np.testing.assert_array_equal(q[~active],p[~active])

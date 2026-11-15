@@ -6,6 +6,27 @@ import pytest
 from scripts import run_fixed_pixal_moge_registration as runner
 
 
+@pytest.mark.parametrize('cached_origin, rerun', [('top-left', True), ('bottom-left', False)])
+def test_scene_uv_contract_invalidates_only_incompatible_bridge(tmp_path, monkeypatch, cached_origin, rerun):
+    bridge = tmp_path / 'sample/bridge'
+    bridge.mkdir(parents=True)
+    (bridge/'two_camera_pixal_moge_info.json').write_text(json.dumps({
+        'point_uv_contract': {'resolved_origin': cached_origin},
+        'pixal_partial_micro_refinement': {'enabled': False},
+    }))
+    commands = []
+    monkeypatch.setattr(runner, '_require', lambda *a: None)
+    monkeypatch.setattr(runner, '_exists', lambda *a, **kw: True)
+    monkeypatch.setattr(runner, '_run', lambda command, **kw: commands.append(command))
+    monkeypatch.setattr(sys, 'argv', ['registration', '--samples', 'sample',
+        '--output-root', str(tmp_path), '--bridge-only', '--point-uv-origin', 'bottom-left', '--dry-run'])
+    runner.main()
+    assert len(commands) == int(rerun)
+    if rerun:
+        assert Path(commands[0][1]).name == 'run_pixal_moge_two_camera_bridge.py'
+        assert commands[0][commands[0].index('--point-uv-origin')+1] == 'bottom-left'
+
+
 @pytest.mark.parametrize('sparse', [False, True])
 def test_explicit_option_isolates_registration_stages(tmp_path, monkeypatch, sparse):
     commands = []

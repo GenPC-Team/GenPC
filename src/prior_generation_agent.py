@@ -16,7 +16,7 @@ from tempfile import TemporaryDirectory
 import time
 
 
-PROMPT_VERSION = "prior_mining_v25_complete_structure"
+PROMPT_VERSION = "prior_mining_v26_geometry_before_identity"
 
 
 def compose_depth_edit_prompt(*, object_description: str,
@@ -152,6 +152,12 @@ INSTRUCTIONS = (
     "or a face/front opening. For example, a head facing away should show "
     "the back of the head rather than eyes or an open mouth facing camera. "
     "Leave this field empty if facing is uncertain. "
+    "Before assigning a semantic identity, describe each large observed region geometrically: "
+    "sheet-like versus tubular shape, width profile, surface depth gradient, attachment and terminal contour. "
+    "A category prior must not convert a broad sheet into a limb simply to satisfy an expected limb count. "
+    "When identity is ambiguous, keep its geometric description and permit unseen ordinary parts to be completed elsewhere. "
+    "Perform a final consistency check between uncertainty and imagegen_hint: a claim marked uncertain anywhere "
+    "must not become a definite identity, pose or direction in the hint or count_guard. "
     "Trace long or thin appendages from base to tip, including "
     "tails, claws, wings, legs, tools, lenses, rotors, and supports when present. "
     "State these in part_identity_and_count, visible_part_layout, "
@@ -184,6 +190,11 @@ INSTRUCTIONS = (
     "part-identification context. If a grayscale shape could have multiple "
     "semantic readings, do not reverse a user-confirmed part identity or "
     "near/far relation without clear contradictory visible evidence. "
+    "The saved interpretation is also a fallible model hypothesis, not ground truth. "
+    "Re-read the depth independently before checking RGB. Reject a candidate that replaces a broad observed "
+    "surface with a narrow limb or changes supported region width, attachment or depth layering, even if "
+    "its foreground coverage passes and it follows the generation prompt. In next_prompt correct the "
+    "mistaken interpretation with geometric evidence; do not repeat the same erroneous pose instruction. "
     "The candidate's generation prompt is provenance, not ground truth: "
     "when a retry prompt assigns a specific identity to a feature that the "
     "saved depth interpretation marked uncertain, review against the depth "

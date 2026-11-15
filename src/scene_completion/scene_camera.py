@@ -89,6 +89,7 @@ def write_scene_camera_assets(
             "point_uv": str((camera_dir / "point_uv.npy").resolve()),
             "point_count": int(len(partial)),
             "padding": float(padding),
+            "point_uv_origin": "bottom-left",
             "coordinate_frame": "shared_pixal_moge_scene_camera",
             "projection": "perspective x/z, -y/z; SavedCameraProjector restores image-down y",
             "semantic_generation": "direct_gpt_instance_completion_no_depth_raster",

@@ -25,6 +25,7 @@ SUNRGBD/
 *.egg-info/
 *.glb
 workspace/
+comparison/
 workspace/**/*.ply
 workspace/**/*.glb
 workspace/**/*.png

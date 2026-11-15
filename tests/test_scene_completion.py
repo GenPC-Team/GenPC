@@ -139,6 +139,7 @@ def test_scene_camera_assets_project_scene_moge_partial_without_depth_raster(tmp
     expected = np.c_[point_uv[:, 0], 1.0 - point_uv[:, 1]] * 511.0
     assert np.allclose(pixels, expected, atol=1e-5)
     assert summary["depth_to_semantic_used"] is False
+    assert summary["instances"][0]["point_uv_origin"] == "bottom-left"
 
 
 def test_scene_gpt_actions_are_direct_and_instance_scoped(tmp_path: Path):
@@ -167,6 +168,7 @@ def test_scene_registration_command_uses_camera_bridge_only_route(tmp_path: Path
     manifest = load_scene_manifest(manifest_path, expected_source_image=image)
     command, _ = registration_command(root=tmp_path / "out", manifest=manifest, bridge_only=True)
     assert "--bridge-only" in command
+    assert command[command.index("--point-uv-origin") + 1] == "bottom-left"
 
 
 def test_scene_pixal_command_has_explicit_face_budget(tmp_path: Path):

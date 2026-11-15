@@ -1,5 +1,574 @@
 # Active plan
 
+## 2026-11-15 — Custom2 chainsaw (complete)
+
+- Verified45°/15° input1758 points; complete mainline100k, four baseline predictions and seven bpy panels. Astra-low cap8 resumed after3, stopped at7 with5 accepted local updates. Frozen offline CD/EMD×100=1.300753/2.223390 (3 repeats). Artifacts workspace/custom2_chainsaw_20261115; final_verification.json and summary.json complete. No GT used for inference. Rich orange/yellow/black/silver texture retained.
+
+- Current input45°/15° generated:1758 regular-scan points,16384GT offline only. Fresh depth-only Astra-low interpretation and orange/yellow/black/silver Image Gen candidate generated; automated prior review pending. Actual prompt and provenance in chainsaw/prior_agent/color_completion_prompt.txt and chainsaw/imagegen_provenance.json.
+
+- User explicitly approved bottom-right preview30°/15°; recorded immediately in PROJECT_STATE.md. Stop330° jobs, preserve unfinished input/comparison under previous_view_330_15, rebuild canonical data and all downstream inputs at30°/15°. This supersedes previous acquisition decisions.
+
+- User requests stronger blade foreshortening: see less broad side of guide bar. Original315°/15° input and incomplete baselines archived under previous_view_315_15; all current workers stopped before rebuilding acquisition and comparisons consistently. Selected330°/15°: stronger guide-bar foreshortening while retaining visible bar. Canonical partial/GT and all comparison inputs rebuilt; new depth-only prior analysis running.
+
+- New chainsaw.glb: oblique128px regular first-hit partial,16384GT offline only; canonical data/custom_2/chainsaw and mirrored workspace/custom2_chainsaw_20261115/dataset. Astra-low depth interpretation/review, built-in Image Gen, transparent Pixal input, fixed registration, conservative at most3 refinement rounds, fusion, four baseline comparisons and bpy figure. Preserve existing accepted outputs; outputs pending.
+
+
+## 2026-11-15 — Custom2 marine models (complete)
+
+- Final verification complete:4 mainline+16 baseline predictions,28 bpy panels and PNG/PDF,28PLY ZIP source hashes and CRC verified. Figure comparison/blender_rendering/custom2_marine/output/custom2_marine_blender_comparison.{png,pdf}; metrics comparison/custom2_marine/per_sample.csv. Mainline fused mean CD-L1/EMD×1002.141793/2.814509 (16384points,3 repeats). Full outputs workspace/custom2_marine_20261115; all method prompts, cameras, intermediates and logs retained. Conservative refinement cap3 confirmed; remaining shape differences recorded, not user-approved. All workers completed and old paused baseline coordinator removed.
+
+- All16 baseline predictions complete. User-requested package verified byte-for-byte against sources and ZIP CRC/hash: workspace/custom2_marine_20261115/custom2_marine_pointclouds.zip,23915072bytes,28PLYs (input+four baselines+Ours geometry/color percase), SHA25657438f8015e5c4e4ca63a26a82d798cf565c200b0b070b4fa351876217dc6ceb. package_status.json complete; figure/final audit pending.
+
+- All4 mainline runs complete and100k stage hashes/finite coordinates/RGBA inputs/3-round Astra-low configuration verified. Accepted updates1/0/2/1; mean refinement displacement over initial bbox diagonal0.238%/0/0.398%/0.165%. Mainline summary and verification in run root. Baselines/render remain pending; ComPC remaining jobs scheduled on GPUs3/4, previous sequential coordinator paused to prevent duplicate jobs.
+
+- Canonical/mirrored partial–GT hashes verified: partial counts1634/3552/1942/2492, GT16384. All four depth-only natural-color Image Gen candidates accepted by Astra low. Mainline two concurrent cases on GPUs1/2; ComPC GPU3 restarted after fixing subprocess PATH to genpc. Three pretrained methods complete. All artifacts under workspace/custom2_marine_20261115; final results pending.
+
+- Four new models: seal, seal_pup, shark, whale (source Orcinus orca.glb). Output workspace/custom2_marine_20261115. Create oblique regular128px first-hit partial scans and16384GT in data/custom_2 and mirrored dataset. Astra-low depth interpretation/review, built-in Image Gen, transparent Pixal input, fixed registration, conservative refinement at most3 total rounds, fusion and offline metrics. Four Sketchfab baselines and bpy comparison. No GT enters inference; preserve natural proportions and prefer small evidence-supported corrections. Outputs pending.
+
+
+## 2026-11-15 — Custom2 headphone/eagle/3090_gpu (complete)
+
+- Final3 mainline +12 baseline predictions verified, along with21 bpy panels and PNG/PDF. Complete package: workspace/custom2_objects_20261115; comparisons: comparison/custom2_objects; figure: comparison/blender_rendering/custom2_objects/output/custom2_objects_blender_comparison.{png,pdf}. Final trace lengths2/3/1 with cap3. All prompts and built-in Image Gen artifacts retained. GPU brighter-prior retry is current; muted run preserved in previous_gpu_muted.
+- Offline equal-count16384 CD-L1/EMD×100: headphone1.105774/1.925365; eagle6.153621/5.968939; GPU4.813591/10.109026. Eagle and GPU are visibly imperfect and NOT accepted as good results; eagle semantic/wing/appendage ambiguity and GPU shape/scale mismatch remain. Color improvement is not a geometry improvement; GPU muted run had lower error and is retained. GT did not drive inference or candidate choices.
+
+- Mainline3/3 complete and hash/count/color verified. Refinement trace lengths2/3/1, cap3 and Astra-low confirmed. Color mean saturation headphone0.416/eagle0.526/GPU0.065; GPU remained too muted. Preserve its complete first run under previous_gpu_muted and retry fixed-geometry semantic color with broader colored metallic surfaces, no GT feedback. ComPC and final common metrics/render remain pending.
+
+- Custom budget now3 with conservative planning; five actual-parser checks passed (custom identities, explicit identity, smaller request, unchanged Redwood32). Current headphone/eagle resumed and finished within budget. CuMesh OOM resolved by deleting unused returned latents and emptying PyTorch cache before export; GPU1024 generation and120k remesh settings unchanged, retry GLB/100kPLY exists.
+
+- User further reduces Custom/Custom2 refinement: cap3 total rounds including resumes; use conservative local changes and retain natural prior geometry under ambiguous evidence, without a fixed displacement ratio. Current batch paused its two first-round jobs to resume within this budget; interrupted rounds count. GPU case CuMesh export OOM requires latent/cache release before export, preserving inference and remeshing parameters.
+
+- All3 partial/GT pairs hash-verified and saved-camera depth prepared; observed counts3551/546/3625, GT16384. All3 naturally colored depth-only Image Gen candidates passed Astra-low review and 512×512 RGBA verification. Mainline running GPUs1/2/4, baselines GPU3. Eagle head/tail remains a recorded depth ambiguity, not a GT-conditioned correction.
+
+- Create oblique 128 px first-hit partial scans and 16384-point GT under data/custom_2, mirrored in workspace/custom2_objects_20261115. Source 3090_gpu is nvidia_geforce_rtx_3090_gpu.glb. Use saved cameras, depth-only Astra-low prior enrichment/review and built-in Image Gen with natural varied colors, transparent Pixal input, registration, at most6 refinement rounds, fusion, offline metrics. Run four Sketchfab baselines and bpy comparison. Preserve previous experiment outputs. Outputs pending.
+
+
+## 2026-11-15 — Sketchfab paper figure with tool cases (complete)
+
+- Replaced the previous five-row figure's rows 3–4 (`light_helicopter`, `single_engine_airplane`) with `axe`, `hammer`, and `gramophone`, giving six rows: fox, hydra, axe, hammer, gramophone, skeleton. The previous five-row figure and selection/manifests are archived at `comparison/blender_rendering/sketchfab/previous_five_row_precolor_20261115/`.
+- Selected non-acquisition views after projection and low-resolution bpy inspection: axe 225°, hammer 135°, gramophone 45°, all at elevation 20° and 90° from their saved depth views. Rendered all 21 new method panels with the same `sketchfab/render.py` bpy/Cycles method at 1400×1400, 128 samples; source NPZs and source-Ply provenance come from `comparison/blender_rendering/custom2_tools_color/`.
+- Regenerated `comparison/blender_rendering/sketchfab/output/sketchfab_blender_comparison.{png,pdf}` and `layout_manifest.json`. Verified all 42 panel files/hashes, 21 new source PLY hashes, the three retained rows' unchanged hashes, new cameras and render settings, 4200×3670 PNG, PDF headings, and visual preview. Audit: `comparison/blender_rendering/sketchfab/output/figure_audit.json`.
+- User requested a denser gramophone point appearance. Compared 1.25× and 1.4× radius bpy previews, selected 1.4× (`0.0043622549428678995`) while preserving the horn opening, rerendered all seven gramophone methods at 1400 px / 128 samples, and recomposed the figure. The previous radius and figure are archived at `comparison/blender_rendering/sketchfab/previous_gramophone_radius_20261115/`. Verified all seven new panel hashes differ, the other 35 panel hashes and five figure rows are unchanged, and PDF headings remain present.
+
+## 2026-11-15 — Custom2 tools color replacement (complete)
+
+- Completed all 3 color-edited mainline runs with Astra-low prior review, transparent Pixal input, registration, 6-round refinement and fusion. Replaced canonical case directories at `workspace/custom2_tools_20261115/{axe,hammer,gramophone}` and comparison Ours outputs. Previous outputs preserved under `previous_monochrome_20261115/`.
+- Completed requested Sketchfab baselines: PoinTr, SnowflakeNet, AdaPoinTr, ComPC (12 predictions). Independently verified all 15 prediction hashes, finite point counts, metric hashes, 6-round metadata, unchanged baseline hashes and 21 rendered panels. Audit: `workspace/custom2_tools_color_20261115/final_verification.json`.
+- Fresh equal-count 16384 offline CD-L1/EMD ×100: axe 0.860228/1.354688; hammer 1.441071/2.008842; gramophone 1.296621/1.994616. GT used only offline. Metrics: `comparison/custom2_tools/per_sample.csv`.
+- Visually checked and installed bpy/Cycles 3×7 PNG/PDF at `comparison/blender_rendering/custom2_tools/output/custom2_tools_blender_comparison.{png,pdf}`. Color prompts, provenance and frozen original prior references retained per case. Scope excludes optional SDS and SVDFormer; SDS coordinator stopped with checkpoints retained.
+
+## 2026-11-15 — Custom2 axe/hammer/gramophone (complete)
+
+Final status is the verified color replacement above; the execution notes below describe the earlier run.
+
+- Mainline complete for all3: registration,6-round refinement and fusion verified against frozen SHA256. Offline fusion CD/EMD×100: axe0.95107/1.59923, hammer1.52401/2.12225, gramophone1.58831/2.47207 (16384-point stage protocol). Comparison still pending: ComPC processing gramophone; SDS all3 running. Final comparison coordinator waiting for baselines.
+
+
+- Data verified: axe1050/hammer1090/gramophone3696 first-hit partials at128px; GT16384 each, canonical and mirrored PLY hashes match. All three depth-only Image Gen priors accepted by Astra low with transparent RGBA input verified. Mainline jobs running on GPUs1/2/4; axe Pixal output exists, others loading/generating. Four pretrained methods completed; ComPC GPU3 and full SDS GPUs5/6/7 running. Final metrics/bpy coordinator active; not yet complete.
+- Six-round policy implemented in continuation argument handling for custom/custom2/custom_2/custom10 identities and usual paths; explicit --dataset supports arbitrary paths. Dataset suite uses6 for custom. New case runner passes --rounds6 --dataset custom2. Five actual-parser checks verify cap, smaller requested budgets, and unchanged Redwood32. README, AGENTS and canonical method description updated; no new displacement-ratio threshold and accepted archives unchanged.
+
+
+- User requests three new GLBs through the existing partial–GT and completion route. Create workspace/custom2_tools_20261115 and canonical data/custom_2 cases; preserve saved-camera oblique scan, Astra-low prior review, transparent input, registration/refinement/fusion and comparisons. Custom/Custom2 new runs use at most6 refinement rounds, no automatic extension; historical accepted runs unchanged. Outputs pending.
+
+
+## 2026-11-14 — Paper color-prior rerender for ScanNet, Redwood, Sketchfab, Custom2, Aircraft (complete)
+
+- Recolor the semantic prior at the prior-agent stage using the accepted image and saved depth/camera as geometry constraints, then rerun review, Pixal/MoGe, registration, refinement, and fusion in isolated case directories. Keep accepted mainline outputs intact.
+- Paper comparison scope: ScanNet 5, Redwood 6, Sketchfab 6 (without Wolf), and Custom2 4 rows. Preserve original baseline panels and shared per-row cameras; render changed Ours panels with bpy/Cycles and regenerate comparison PNG/PDF after verification.
+- Aircraft scope: all 40 mainline views, as explicitly selected by the user. Prepare new color priors and downstream runs for every view, then make a separate bpy/Cycles Ours-only figure. No existing multi-method Aircraft figure was found.
+- Recorded exact prompts, generated images, review results, 100k textured PLY provenance, camera settings, panel hashes, and color audit in the isolated runs and canonical render directories.
+- All 61 initial color candidates were generated. The 21 paper-row priors passed Astra-low review. Aircraft Image Gen variants for J-35_view03 and 运-20_view06/07 repeatedly changed wing projection; a deterministic HSV color-only edit of their previously accepted prior preserves all pixel coordinates and >0.994 foreground-mask IoU. Their fresh model REVISE records remain in the manifests; `workspace/paper_color_prior_20261114/accept_color_only.py` records an explicit accepted-geometry carryover with mechanical audit and source fingerprint. 运-20_view03 passed Astra-low review after a second Image Gen edit. This fallback is limited to the three listed aircraft views and is not a fresh geometry acceptance.
+- The first five ScanNet and two Redwood standard pipelines completed. The first ScanNet bpy/Cycles preview was checked: chair, sofa and table became clearly colorful, but car remained too dark and lamp lost blue chroma. New fixed-view Image Gen edits (bright red car, turquoise lamp) both passed fresh Astra-low review in `workspace/paper_color_prior_20261114/retries/`; `queue_initial.json` retains the first choice and `queue.json` selects these two retries for the remaining pipeline work. The first ScanNet preview is provisional and will be regenerated from the selected retries.
+- Seven concurrent Pixal3D loads put the 251 GiB host near its RAM limit because an unrelated editor process holds substantial memory. The active batch was reduced to four runs; `resume_queue_after_orphans.py` will restart the remaining queue at four GPUs once those four finish. Do not infer a failed case from the deliberately stopped pre-load attempts; their selected runs will resume from recorded stage state.
+- The selected ScanNet car and lamp retries completed all five standard stages. Their 1400 px/128 sample bpy/Cycles panels were inspected in the five-row provisional figure. Car colorful foreground rose from 0.0155 to 0.2598, and lamp from 0.4244 to 0.6457; the first green-car/blue-lamp variants remain archived in their original isolated runs. This figure remains staged under `comparison/blender_rendering/paper_color_20261114/scannet/output/` until all four paper variants pass the full replacement audit.
+- All 21 paper rows completed the standard pipeline and four staged bpy/Cycles PNG/PDF figures at 1400 px/128 samples. The full 21-row source, camera, panel-hash and color audit passed, and the Sketchfab/Custom2 full-page previews were inspected. Custom2 Tank is an exception: the first forest-green version lowered visible colorful fraction from 0.2620 to 0.2275 and increased darkness. A brighter sand/cobalt/coral fixed-view prior passed fresh Astra-low review; its isolated standard pipeline is running at `workspace/paper_color_prior_20261114/retries/tank/`. Do not install the four staged figures until that retry is rendered and audited.
+- Aircraft all-40 queue is running independently after the paper rows. The user indicated Aircraft is less important in their usage; finish the requested 40-view recolor and Ours gallery without extra view-specific iteration unless the output is clearly broken.
+- The bright Custom2 Tank retry completed fusion, bpy/Cycles rendering and the full 21-row audit. Its visible colorful fraction improved from 0.2620 to 0.6783, dark fraction fell from 0.4660 to 0.0706, and geometry symmetric mean drift was 0.00634 of the old bounding-box diagonal. All four paper variants passed complete preflight and were installed at the canonical `comparison/blender_rendering/{scannet,redwood,sketchfab,custom_2}/output/` PNG/PDF paths. The installer archived previous data, renders, source visualization PLYs and figures in each `previous_color_prior_20261114/`; per-dataset `color_figure_audit.json` confirms unchanged baseline panels.
+- Final verification: all 61 selected case pipelines completed without failure; the four canonical paper figures and all 21 per-row Ours panels were rechecked against their final staged hashes, with baseline hashes unchanged. ScanNet is 5×7 without LaS-Comp, Redwood 6×8, Sketchfab 6×7 without Wolf, Custom2 4×8. PNG/PDF, source PLYs, camera/render manifests and previous-version backups exist at the canonical paths.
+- Aircraft 40/40 point clouds were sampled to 16,384 display points and rendered with bpy/Cycles at 1400 px/128 samples; the four-row, ten-view Ours PNG/PDF and per-case panel/source hash and color audit passed under `comparison/blender_rendering/aircraft/output/`. Mean color saturation rose in 40/40 clouds; the colorful-point threshold rose in 39/40. `运-20_view06` is blue in its saved prior but still muted in the final cloud (mean saturation 0.0083→0.1526; colorful-point fraction remains 0). J-35_view03 and J-36_view03 also remain comparatively subdued. The user indicated Aircraft is less used, so no further view-specific geometry or color tuning was done. Historical quantitative metrics were not recomputed for these visualization PLYs.
+
+## 2026-11-14 — Astra final postprocessing (complete)
+
+- Completed and independently verified156 cases /468 PLY outputs in workspace/astra_final/postprocessed/. All original XYZ/color source hashes unchanged; output colors preserve retained indices. Removed126 isolated points total (0–8 per case), resulting99992–100000 points; mean displacement averaged1.78% of the24-neighbor mean spacing. Two-case visual preview and synthetic noisy-plane/outlier check passed. Audit: verification.json; per-case summary.csv and method snapshots retained. CD/EMD not reevaluated; no claim of metric improvement.
+
+
+- User requested denoising/smoothing all156 final outputs. Preserve accepted originals; write postprocessed/<dataset>/<sample> derivatives, RGB variants and red/blue partial overlays. Local-density conservative outlier rejection and two confidence-gated local-plane projection iterations; no GT. Verify finite coordinates, counts, hashes and displacement before completion; original metrics do not apply.
+
+
+## 2026-11-13 — Horseman and horse (active)
+
+- Verified canonical/mirrored data:3431 partial hits,16384 GT, acquisition135°/15°. Astra-low depth enrichment and first candidate review ACCEPT; same-canvas audit passed, RMBG transparent input installed. Mainline GPU1 launched and loading Pixal; four pretrained baselines verified16384 outputs, ComPC GPU2 running, SDS full200200 steps GPU5 running. Completion/evaluation/render watcher active; metrics and final geometry pending. All paths and provenance in workspace/custom2_horseman_20261113/README.md.
+
+
+- Build oblique 128px first-hit partial scan and 16384-point GT under data/custom_2/horseman_and_horse. All experiment assets under workspace/custom2_horseman_20261113. Then Astra-low prior review, transparent Pixal input, registration, autonomous refinement, fusion and six baseline comparisons including SDS-Complete. GT is offline evaluation only. Acquisition and outputs pending verification.
+
+
+## 2026-11-13 — Add SDS-Complete to Custom2 (active)
+
+- Recovery check: original processes absent; Nergigante log records GPU-sharing OOM, other interruption causes unknown. Resume from saved737/1093+epoch checkpoints on GPUs6/7 (two sequential groups), optimizer/step restoration verified for Ultron. Fixed missing cuda_ray attribute guard in official resume path; schedule unchanged. RNG restarts seed0 so resumed runs are not bitwise equivalent to uninterrupted runs. Old metrics/render remain pending. New horseman runs independently from scratch.
+
+
+- SD2-base mirror weights downloaded with LFS SHA256 checks. Four sensor backprojections verified <1e-5 discrepancy against frozen partials; SDF forward/backward and tank100-step training/export smoke passed (not used as official result). Four full200200-step jobs now running on GPUs1/2/4/5 via `comparison/sds_custom2/run_suite_after_download.py`. It will add common metrics and separate `custom_2_sds` bpy figure after all finish. Formal results and final audit remain pending. Short-test throughput1.9steps/s implies roughly29hours plus validation overhead. Download helper naming collision with stdlib queue fixed; original baseline outputs preserved.
+
+- Run official SDS-Complete on the same four frozen Custom2 partial scans, then common CD/EMD and extend bpy figure. Keep existing results intact. Adapt hardcoded Redwood calibration to saved Custom2 sensor calibration, infer support plane from observed partial minimum along declared up, and use category prompts; no GT in inference. Official default SD2-base model original endpoint returns401; download pinned community mirror, record provenance. Preserve official optimization schedule unless a documented compatibility issue requires adjustment.
+
+
+## 2026-11-13 — Custom2 bpy comparison (complete)
+
+- All 32 Cycles panels rendered at 1400px /128 samples; PNG/PDF composed and visually inspected. Source and panel hashes verified in `comparison/blender_rendering/custom_2/output/audit.json`. Final `custom_2_blender_comparison.{png,pdf}` available in that output directory.
+
+- Render all four completed Custom2 cases with the existing bpy/Cycles point renderer, saved acquisition camera, identical per-row framing/light/radius. Columns: Input, PoinTr, SnowflakeNet, AdaPoinTr, ComPC, SVDFormer, Ours, GT. Ours uses source RGB and deterministic 16384-point FPS; preserve sparse inputs. Save 32 panels plus PNG/PDF and provenance under `comparison/blender_rendering/custom_2/`. No geometry edits.
+
+
+## 2026-11-12 — Custom2 four-case completion and five-method comparison (complete)
+
+- Final verification: four mainline runs and all 20 requested baseline predictions completed. `comparison/custom_2/final_audit.json` independently verifies all 24 finite point clouds, expected counts, original partial/output/GT hashes, method receipts, identical 16384-point offline protocol, EMD repeat averages, FPS arrays, overlays, PNGs and four-case aggregate means. Full results: `comparison/custom_2/RESULTS.md`; per-case CSV, raw outputs and intermediates retained. Ours mean CD/EMD×100 = 2.7972/3.5668; ComPC has lowest mean CD (2.5496), Ours lowest mean EMD. Doom excluded by user. No GT fed inference; Ultron cape cue remains explicitly assisted.
+
+
+- All four mainline cases are now finalized, including fusion and offline stage metrics. `prepare_custom2_comparison.py` verified frozen final hashes and exact canonical partial/GT matches, then installed comparison inputs and Ours outputs. Five-method suite is live under `comparison/custom_2/`; PoinTr and SnowflakeNet completed, AdaPoinTr running at this check. Common comparison metrics and the final 24-output audit remain pending.
+
+- Ultron finalized and verified: registration/refinement/fusion each 100k points with frozen SHA256 receipts; offline 16384-point CD/EMD×100 available in `workspace/custom2_ultron_20261112/offline_metrics.json`. Remaining three cases started concurrently on GPUs2/4/5; comparison is still waiting for their finalized results.
+
+- Latest verified update: tank rebuilt without source ground plane, full-frame camera fit corrected; current 128×128 scan has 1567 points. New color prior passed Astra-low review and RMBG RGBA export. Fox/Nergigante priors also accepted. Mainline queue restarted, waiting for live Ultron refinement (round27 observed). Comparison queue waits for all four finalized runs, then freezes exact partial/GT/fusion hashes and runs PoinTr, SnowflakeNet, AdaPoinTr, ComPC and SVDFormer at `comparison/custom_2/`. SVDFormer official PCN weights loaded strictly and GPU forward smoke passed; no comparison output is complete yet. Doom excluded by user.
+
+- Scope revision: user explicitly excluded Marvel Doom after two Image Gen output moderation blocks. Preserve its prepared input files but exclude it from both mainline and baseline comparison denominators. Required cases are Ultron, Crimson Nine Tailed Fox, Nergigante and tank.
+- Active user goal: supervise all four included Custom2 completions, then compare only PoinTr, SnowflakeNet, AdaPoinTr, ComPC and SVDFormer on the same finalized partial/GT pairs. Verify actual outputs, provenance, common evaluation and per-case/mean metrics; do not mark complete from job launch alone.
+
+- Source: `data/custom_2/marvel ultron.glb`; category Marvel Ultron figurine. User now requests all four remaining GLBs after Ultron: Crimson Nine Tailed Fox, Marvel Doom, Monster Hunter World Nergigante, tank. Canonical partial/GT layout is `data/custom_2/<sample>/{partial_data/single_scan,gt_data}/` with `sample.json` and root manifest. Ultron copied and byte-verified there; current inference keeps its frozen experiment input copies.
+- Correction: user confirms Marvel Doctor Doom identity; requests tank without extra base. Tank source GLB contains independent four-vertex/two-triangle ground mesh Object_4; remove it from a derived source only, rebuild both partial and GT and regenerate prior. Queue paused before tank execution.
+- Progress: Ultron six-view autonomous refinement is running (Astra low, up to32 rounds), followed automatically by continuous fusion and offline CD/EMD×100 at16384 points. Remaining root `workspace/custom2_remaining_20261112/`: four canonical partial/GT pairs verified; fox/Nergigante/tank priors passed Astra low review, geometry queue waits for Ultron completion then runs them on GPUs2/4/5. Doom Image Gen was blocked at output moderation (request08f96313-ca21-412d-94f7-345e143d1864); no candidate or geometry run exists. Do not mark five-case completion. Queue state and per-case status/metrics are saved alongside artifacts.
+- New isolated root `workspace/custom2_ultron_20261112/`, shared Custom mesh normalization and pinhole visible-surface sampling; 2048 partial points versus standard 16384, 16384 complete GT points, fixed seed and saved acquisition camera.
+- Rasterize inference depth from sparse partial only, never feed the dense source-mesh render or GT into agents. Astra low, Image Gen, RMBG, Pixal/MoGe, registration, refinement and fusion; GT only for final offline metrics.
+- Status: user selected azimuth 135°, elevation 15° (upper-right preview). User rejected random-thinned sparse appearance; replace with a 128×128 pinhole depth scan retaining all first-hit measurements, no random holes or forced point count. Regenerated 3076 first-hit points, validated pixel centers and depth/point count consistency. First semantic candidate rejected by user: interpretation misidentified a broad lower region as a leg and instructed a split-leg pose. Strengthen generic geometry-before-identity and uncertainty-to-prompt consistency, plus independent reviewer checks; User confirmed broad left region is a cape. A fresh depth-only generation with that recorded human semantic cue passed v26 Astra low review; Pixal/MoGe and fixed registration now running. This is an assisted run, not evidence of fully autonomous part recognition.
+
+## 2026-11-12 — Replace Waymo third paper row with 02/76 (complete)
+
+- Replace Waymo 23/76 in row three of the color-prior KITTI/Waymo paper figure with Waymo 02/76; keep row order 07, 10, 02, 11, 36, 54 and KITTI 13, 06.
+- Generate and review a color-edited semantic prior for Waymo 02 using its accepted prior image and saved depth/camera, then run the same Pixal/MoGe, registration, diagnostics, six-round refinement and fusion pipeline in a new case directory.
+- Render the new Ours point cloud with bpy/Cycles using Waymo 02's existing baseline camera and framing, compose the figure, and verify all panel hashes, color change, figure layout and source provenance. Preserve the prior Waymo 23 figure as a versioned artifact before replacing the canonical color figure.
+- Waymo 02 (`CAR_1001709016804468_1550083474748923_0QXtLAoMcF26x6k0m-7gVQ`) used a warm copper-orange body and light gray roof case. Exact Image Gen prompt and candidate, Astra low same-canvas review, Pixal/MoGe, registration, diagnostics, six-round refinement and fusion are retained in `workspace/lidar_color_prior_20261112/waymo/<case>/`; all five pipeline stages completed.
+- Replaced the third row in `comparison/blender_rendering/lidar_color_selected/output/waymo6_kitti2_blender_color_comparison.pdf` and matching PNG. The new Ours panel was rendered with bpy/Cycles at 1400 px and 128 samples. `color_figure_audit.json` verifies 42 other panel hashes unchanged, six third-row replacements, identical per-case camera/material/render settings, 100k fused points and increased Waymo 02 color saturation (fraction above 0.25: 0.004 to 0.301), the 3600 × 5010 figure and vector dashed dataset divider.
+- Archived the previous Waymo 23 figure, manifest, audit and selection under `comparison/blender_rendering/lidar_color_selected/previous_waymo23_20261112/`. The original six-column baseline figure in `lidar_selected/output/` remains unchanged.
+
+## 2026-11-12 — Initial KITTI2/Waymo6 color-prior comparison (complete; superseded)
+
+- Use the eight selected paper rows (Waymo 07, 10, 23, 11, 36, 54; KITTI 13, 06) with their saved partial scans and cameras. Preserve accepted baseline results and the existing paper figure.
+- At the prior stage, keep the recorded depth/geometry cues and add distinct plausible paint or clothing colors. Save each exact prompt and new Image Gen source in a fresh run, then perform the same-canvas review, RMBG/Pixal/MoGe, registration, diagnostics, refinement and fusion.
+- Rebuild only the textured Ours panels with the existing shared bpy/Cycles cameras and compose a separate six-column paper figure. Audit color change, geometry/source provenance, panel hashes, and the unchanged baseline columns.
+- Eight new priors were generated as color edits of the original accepted prior images, with each saved depth image as a geometry constraint. Their exact prompts, sources, same-canvas review, Pixal/MoGe assets, registration, six-round refinement and fusion are retained in `workspace/lidar_color_prior_20261112/`. All eight four-stage manifests report complete fusion. Astra low was used for prior review and refinement.
+- New bpy/Cycles renders use the original camera basis, center, scale, radius, lighting, 1400 px resolution and 128 samples. This initial Waymo 23 version is preserved at `comparison/blender_rendering/lidar_color_selected/previous_waymo23_20261112/` after the Waymo 02 replacement.
+- The archived `color_figure_audit.json` verifies 40 unchanged baseline panel hashes, eight changed Ours panels, new 100k fused carriers, increased color saturation in every row, the vector dashed Waymo/KITTI divider, and the 3600 × 5010 PNG. The GPU 4 Pixal OOM retry and invalid 32-round attempts are retained in their run logs; the successful runs used GPU 2 and the supported six-round limit, respectively.
+
+## 2026-11-12 — Sketchfab four-case camera update (complete)
+
+- Reframed airplane (0°/18°), helicopter (120°/18°), skeleton (30°/18°),
+  and hydra (60°/18°) to expose partial missing regions. Hydra and helicopter
+  azimuths follow the user's preferred candidate views; the final airplane
+  azimuth follows the user's later 0° correction.
+- All seven methods within each changed case retain one shared camera,
+  lighting and framing. Four rows were rerendered using bpy/Cycles at
+  1400 px / 128 samples. Wolf was removed from the paper figure only;
+  the source points and renders remain available. The preparation and
+  composition scripts now reproduce the revised cameras and six-row selection.
+- Final six-row PDF and PNG:
+  `comparison/blender_rendering/sketchfab/output/sketchfab_blender_comparison.*`.
+  Previous cameras, four rows and seven-row figure:
+  `comparison/blender_rendering/sketchfab/previous_views_20261112/`.
+  Verified all 42 source-panel hashes and formats in the layout manifest,
+  28 changed and 14 unchanged hashes versus the prior figure, final camera
+  angles, PDF headings and dimensions, and visual preview. No model geometry
+  or pipeline outputs were changed.
+
+## 2026-11-12 — Selected Waymo6/KITTI2 paper figure (complete)
+
+- User selected Waymo gallery rows 07, 10, 23, 11, 36, 54 and KITTI rows
+  13, 06, in that order. The fourth Waymo row was changed from 25 to 11 at
+  user request. Resolved case IDs and all 48 source-panel SHA256
+  values are saved in `comparison/blender_rendering/lidar_selected/output/selection_manifest.json`.
+- Combined the existing bpy/Cycles panels into one six-column, eight-row
+  paper-style figure. Waymo occupies the upper six rows; KITTI the lower two.
+  The dataset names and dashed gray divider follow the manuscript figure's
+  placement and are vector elements in the PDF.
+- Outputs: `comparison/blender_rendering/lidar_selected/output/waymo6_kitti2_blender_comparison.pdf`
+  and matching PNG. Verified selected index-to-case mapping, all 48 render
+  hashes/formats, vector labels and dash, PDF page size, and PNG dimensions.
+  The older manuscript figure was not overwritten; its caption lists methods
+  absent from these available six-column comparisons.
+
+## 2026-11-12 — KITTI20 and Waymo76 Blender comparison gallery (complete)
+
+- User requested all completed KITTI and Waymo cases as selectable comparison
+  figures using the same bpy/Cycles point-sphere rendering and paper grid.
+- Use the existing 20 + 76 external-comparison cases and verified method
+  outputs. Available columns are Input, PoinTr, SnowflakeNet, AdaPoinTr,
+  ComPC, and textured Ours; SVDFormer and LaS-Comp source point clouds for
+  the manuscript's older eight-row figure are unavailable, so do not label
+  substitute geometry as those methods.
+- Preserved per-case shared camera, radius, lighting, and framing. Rendered
+  576 panels (KITTI 120, Waymo 456) at 1400 px / 128 Cycles samples. Created
+  96 paper-style per-case PDFs/PNGs under
+  `comparison/blender_rendering/{kitti,waymo}/output/cases/` and labelled
+  selection overview PDFs, PNG sheets, HTML and CSV in each `output/`.
+- Verified all 576 panel image formats and hashes, all 576 original source
+  file hashes, all 96 PDF column labels and page dimensions, and all 13
+  overview pages. Smoke and overview images were visually inspected.
+  Selection indices: `kitti/output/selection_index.csv` (20 cases) and
+  `waymo/output/selection_index.csv` (76 cases). The original manuscript
+  figure is untouched; after case selection, its caption/method columns must
+  reflect the available six methods if this gallery replaces it.
+
+## 2026-11-12 — Blender comparison rerender (complete)
+
+- User supplied CompAgent_PointCloud_Rendering.zip; inspected README and guide.
+- Preserve original package under comparison/blender_rendering/CompAgent_PointCloud_Rendering.
+- Adapt Cycles sphere renderer to Linux CUDA; Sketchfab uses supplied seven-case cameras, FPS and shading.
+- Redwood6 and ScanNet5 use latest CFG0 LaS-Comp, existing shared cameras, textured Ours; ScanNet GT remains original aligned mesh.
+- Outputs and provenance grouped under comparison/blender_rendering/{sketchfab,redwood,scannet}; 1400px,128 samples.
+- Verified smoke renders and completed all 137 full-resolution panels: Sketchfab7 × 7,
+  Redwood6 × 8, ScanNet5 × 8. Each PNG is 1400 × 1400 RGBA at 128 Cycles samples.
+- Paper figures are `comparison/blender_rendering/{sketchfab,redwood,scannet}/output/*_blender_comparison.pdf`
+  with matching PNG previews. Composition follows the existing Easy3D paper grid:
+  600 px cells, 70 px header, Nimbus Roman Bold headings, no gutters or row labels.
+- Sketchfab GT comes from the aligned GT in the existing Custom paper comparison,
+  because the supplied zip omitted GT; ScanNet GT uses its aligned source mesh.
+  Source paths, FPS indices, camera settings, render manifests, and layout hashes
+  are retained beside each figure. All 137 panels and the three PDFs were checked.
+- Reproduction commands and data provenance are in
+  `comparison/blender_rendering/README.md`.
+
+
+## 2026-11-09 — HouseCat6D test_scene1 frame 000000 (pilot and UV repair complete)
+
+- Run existing scene wrapper for ten annotated foreground instances. Official instance masks are supplied inputs; MoGe geometry only, no GT poses or meshes.
+- Root: `workspace/housecat6d_scene_test1_000000/`; preserve RGB, masks, MoGe cache, prompts, Pixal assets, registration and merged textured meshes.
+- Status: all ten Image Gen priors passed Astra low RGB review; Pixal meshes, native/bridge registration and textured scene export completed. Final GLB, 1,000,000-point colored scene, red-complete/blue-partial overlay, acquisition-view PNG and input comparison verified under `scene_meshes/`. `completion_audit.json` records hashes and point counts.
+- UV repair: native teapot alignment is correct; auto silhouette-origin selection chose top-left for bottom-left scene UV, causing a 173.21-degree bridge rotation (can: 179.22 degrees). Explicit scene UV convention now forwarded through workers; mismatched bridge caches invalidated. Original affected registration and merged output preserved in `diagnostics/uv_origin_before/`.
+- UV repair verified: teapot bridge rotation 173.21 -> 17.87 degrees; correspondence mean residual 0.01150 -> 0.00360 (scene units, not GT). Can rotation 179.22 -> 7.03 degrees. Both upright in regenerated acquisition preview. All ten final meshes and 1M points re-exported; 21 focused tests pass.
+- Qualitative limitations: clog pose and some object scale/shape differences remain; successful export does not establish full semantic alignment. This is the existing RGB/MoGe scene bridge-and-mesh route, not the object deformation/fusion route. No GT geometry/pose or metrics used. Official instance masks supplied, not predicted. Existing object pipeline and accepted archives unchanged.
+
+
+## 2026-11-08 — Redwood5 + Custom8 combined ablation (active)
+
+- User authorized five Redwood plus eight Custom cases. Resume existing Redwood5
+  forty configurations; preserve Custom8 completed results and existing first-draw
+  Redwood images. Same eight variants, Astra low, 64 rounds, GT offline only.
+- Redwood: 06127, 07306, 05452, 06830, 09639. Preserve earlier refinement
+  trajectories and resume interrupted jobs; no quality-based reruns.
+- Outputs: workspace/ablation_redwood5; combined tables:
+  workspace/ablation_redwood5_custom8. Report dataset-specific and sample-weighted
+  13-case means, with difficult-subset selection and prior randomness disclosed.
+- Status: resuming refinement/fusion, prior upstream and offline reporting.
+
+## 2026-11-08 — Custom8 eight-variant ablation (complete)
+
+- User expanded the completed difficult-five experiment to all eight Custom
+  comparison samples, still excluding pig and dragon. Keep all eight variants
+  and the identical model, seed/metric protocol, 64-round budget and stage rules.
+- Root: `workspace/ablation_custom8/`. Physically copied and hash-verified the
+  previous 40 outputs; add hydra_creature, single_engine_airplane,
+  tyrannosaurus_rex_skeleton (24 new configurations). Original results preserved.
+- No GT enters inference. Do not tune rules or rerun unfavorable results to
+  force Full to win. Report eight-case and per-case results after completion.
+- Status: all 64 configurations completed. Verified every final output SHA256
+  against its receipt and all eight matched-view comparison boards. Summary
+  metrics complete; audit: `workspace/ablation_custom8/completion_audit.json`.
+- Tables, per-case metrics, actual iteration effort and intermediate artifacts
+  retained in the same root. Full is not best: no-review has lowest mean CD/EMD;
+  geometry-only and no-alignment also outperform Full on these eight cases.
+  These results do not support claiming every component improves mean metrics.
+
+## 2026-11-08 — LaS-Comp benchmark parameter audit (complete)
+
+- User flagged poor figures. Confirmed official Redwood batch uses CFG 0 in
+  both stages and rescale_t=4; prior single-case wrapper used CFG 1 and t=3.
+- Wrapper now exposes and records effective settings with benchmark defaults.
+  Preserve prior outputs; run isolated LaS-Comp_cfg0 pilot on Redwood 01184.
+- Previous figures are provisional, not a validated final LaS-Comp comparison.
+- Other protocol differences remain explicit: partial-only normalization and
+  category-only prompts; official batch normalization uses GT, which we do not.
+- User requested all selected cases rerun: Redwood6 + ScanNet5. Queue uses
+  GPUs 2 and 5; resume requires matching effective CFG=0/rescale_t=4 and hash.
+  Old case directories are archived before rerun. New figures render into
+  with_lascomp_cfg0 to prevent reusing cached panels from the old configuration.
+  Offline metrics and both figures run automatically after all 11 succeed.
+- Verified all 11 reruns completed and queue status is complete. Updated metrics
+  and both PDF/PNG figures exist in with_lascomp_cfg0; Redwood grid inspected.
+
+## 2026-11-08 — LaS-Comp configuration repair (complete)
+
+- Initial 11-case queue failed before sampling: official TRELLIS generation
+  pipeline config omitted sparse_structure_encoder required by LaS-Comp.
+- Downloaded official ss_enc_conv3d_16l8_fp16 and added it to the local
+  pipeline config; added preflight validation and downloader support.
+- Pilot Redwood 01184 completed and verified 16384 finite output points.
+  Remaining cases resumed on GPUs 2,5,7 (other tasks use GPUs 1,3,4,6).
+- All 11 cases and finalization completed. Redwood6 metrics and final PDF/PNG
+  verified under comparison/redwood/paper_easy3d/with_lascomp/;
+  selected ScanNet5 outputs under comparison/scannet_paper_easy3d/with_lascomp/.
+
+
+## 2026-11-08 — Sketchfab5 eight-variant ablation (complete)
+
+- User switched the active ablation from Redwood to five difficult Sketchfab cases.
+- Redwood processes stopped; existing outputs retained, no completion claimed.
+- Root: `workspace/ablation_sketchfab5/`. Frozen baseline CD/EMD rank selection,
+  eight unchanged variants; Astra low, max 64 rounds, GT offline only.
+- User confirmed previous eight-case pool: pig/dragon remain excluded.
+  Selected mirrorless_camera, handheld_power_drill, cartoon_fox,
+  light_helicopter, wolf; Full and remaining geometry variants running.
+- Fixed ablation runner fusion input to original four-view diagnostics, matching
+  accepted mainline; refinement retains six views. No core fusion change.
+- All five no-prior first-draw Image Gen RGBs and exact prompts saved. Upstream
+  reconstruction runs on GPU 7; release RMBG cache before Pixal to avoid retained
+  model memory. Other experiments remain untouched.
+- Offline metrics/figures auto-update from frozen completion receipts only;
+  current tables explicitly mark incomplete variants pending. 27 tests passed.
+- User-confirmed eight-case pool is locked. Nine configurations completed at
+  latest check; full five-case no-refinement row is complete. Remaining four
+  geometric ablation queues use three concurrent cases per GPU, preserving
+  already-running children through recorded PID/create-time adoption.
+
+- Final verification: 40/40 outputs, SHA-256 receipts, stage inputs, refinement
+  artifacts, five matched-view boards and all offline metrics verified. See
+  `completion_audit.json`, `RESULTS.md`, `per_sample_metrics.csv`.
+- Result: geometry-only has lowest mean CD/EMD; Full is not best. No fusion
+  and no alignment action slightly outperform Full; do not claim universal
+  component gains. Prior ablation includes unpaired Image Gen randomness.
+
+## 2026-11-08 — Redwood5 eight-variant ablation (stopped; superseded by Sketchfab)
+
+- User expanded to five hardest frozen-baseline cases: 06127, 07306, 05452,
+  06830, 09639; eight variants: full, no prior agent,
+  no refinement, geometry-only refinement, no fusion, no alignment action,
+  acquisition-only agent feedback, no candidate review/rollback.
+- Root: `workspace/ablation_redwood5/`; frozen shared upstream copies and
+  SHA-256 inventory prepared in `protocol.json`. Accepted archives untouched.
+- Astra low, maximum 64 rounds, fixed cameras, 16384-point offline CD/EMD ×100.
+  GT is excluded from generation, planning, review and stopping.
+- Implement isolated opt-in switches, run all variants, retain candidates,
+  prompts, images and stage PLYs, then produce component and metric tables.
+- User switched to Sketchfab on 2026-11-08; Redwood workers terminated,
+  partial outputs retained without claiming completion.
+- Previous status: frozen input hashes and five-case selection saved; geometry variants
+  and first-draw prior reconstruction running. Opt-in controls, suite runner and
+  offline table/figure generator implemented; accepted archive untouched.
+- Setup fixes: opt-in single-view board; NAF hub main ref pinned to use local
+  cache after GitHub HTTP 504. Excluded setup attempts remain separately labeled.
+
+## 2026-11-08 — Redwood / ScanNet Easy3D comparison and LaS-Comp (complete)
+
+- Sketchfab headings updated to NimbusRoman-Bold, matching ScanNet relative
+  font size 19/1260 of figure width; paper exp_sketchfab.pdf updated.
+- Native Easy3D SPHERE size 4, textured CompAgent final fusion, shared row
+  cameras/scales; verify texture XYZ against the evaluated geometry.
+- Redwood original six: 01184,06127,06145,06188,06830,07136.
+- ScanNet category-best by ours CD (EMD tie-break): car_132,
+  chair_scene0151_00_3,lamp_scene0580_00_11; user replaced the sofa
+  twice, now sofa_scene0339_00_2, and table now table_scene0011_00_2. This is a qualitative best-case selection, not a
+  replacement for the full benchmark.
+- ScanNet GT uses official ScanSalon OBJ meshes: recovered raw-to-local
+  transforms from exact ordered partial correspondences; GT-to-mesh mean
+  distance ~1e-8. Chair archive _2 maps to local _3, verified all 9531 points.
+  Current preview: comparison/scannet_paper_easy3d/current_baselines/.
+- User authorized official LaS-Comp reproduction; GenPC excluded for now.
+  Official source cloned; spconv-cu126 and PyTorch3D compiled into genpc.
+  All weights, inference, metrics and Easy3D rendering completed; queue status
+  comparison/lascomp_paper/progress.json is complete. Final figures are in each
+  figure root's with_lascomp directory; Redwood PNG visually inspected.
+  Preserve old paper PDFs until replacement figures and sources are verified.
+
+
+## 2026-11-08 — Custom7 Easy3D paper figure (complete)
+
+- Requested native sphere points size 4; retain seven-row ordering, helicopter
+  first view and remaining second views, equal square cells and shared row scale.
+- Build official Easy3D locally under comparison/tools, isolated Xvfb dependencies.
+- Render only display copies; preserve all evaluation geometry and textured RGB.
+- Verified 49 native SPHERE panels, composed PNG and PDF; size=4 at 600px cells.
+- Output: comparison/custom/paper_figure/easy3d_sphere4/.
+
+
+## 2026-11-08 — Custom requested eight-case comparison (complete)
+
+- No prior Custom baseline suite exists. User requested only cartoon_fox,
+  handheld_power_drill, hydra_creature, light_helicopter, mirrorless_camera,
+  single_engine_airplane, wolf, tyrannosaurus_rex_skeleton. Exclude pig/dragon.
+- Freeze accepted `workspace/astra_final/custom` fused outputs as ours and
+  the identical partials for PoinTr/SnowflakeNet/AdaPoinTr/ComPC. Keep complete
+  GT offline-only. Inputs, all stages, hashes, metrics, plots and overlays
+  belong under `comparison/custom/`; external model assets are shared.
+- Evaluate all methods with 16384 FPS points and identical GT samples,
+  CD-L1/EMD ×100 (three EMD repeats); no GT alignment/normalization. Keep
+  original archived metrics separate because the common GT sampling differs.
+- CompAgent visualizations use copied final Pixal-textured fusion PLYs; verified
+  identical XYZ to evaluated outputs for all eight cases. Metrics remain geometry-only.
+- Eight ComPC workers completed; all 40 predictions and metric source hashes
+  verified. Eight matched-view plots regenerated with CompAgent texture.
+  Results: comparison/custom/RESULTS.md and per_sample.csv; full artifacts
+  remain in each case directory. This measures transfer of PCN checkpoints.
+
+## 2026-11-08 — VC-ShapeNet two-case CompAgent pilot (stopped at user request)
+
+- Dataset acquisition is currently blocked: official SharePoint link returns
+  404 with and without download=1; upstream issue #4 reports the same problem.
+  User has no local copy. Official generator/loader source is frozen at commit
+  44c0ca40d90645fbd9b124394cbc99fd303810ce under the pilot's `provenance/`;
+  `preparation_status.json` records failures and acquisition camera conventions.
+  No inference or Image Gen has run. PCN paired car test data exists locally;
+  user declined the PCN substitution and requested no run for now.
+  No Image Gen or model inference was started.
+
+- User authorized two cases, CompAgent only, using the acquisition viewpoint
+  when available rather than selecting a synthetic view. Acquire official
+  paired test data; freeze sample identities before running inference.
+- Inspect generator/metadata to recover sensor origin, orientation and the
+  partial's coordinate transform. Save camera/depth/UV together; no GT-derived
+  framing, registration, prior choices or refinement decisions.
+- Use Astra low for prior/refinement, built-in Image Gen, transparent Pixal
+  input, sparse-observation registration, autonomous refinement and fusion.
+  Keep both full chains under `workspace/vc_shapenet_pilot/`. GT is offline
+  only for final CD/EMD; report actual data source and evaluation units.
+
+## 2026-11-08 — ScanNet ours-ranked top-k sensitivity (complete)
+
+- Retained the prior selection rule (ascending ours CD, then EMD, sample id)
+  and evaluated identical subsets for every method. Tested balanced k=1..6
+  (car has six retained cases), plus every category's own full prefix range.
+- Balanced subsets: ours has the lowest CD and EMD for k=1..4; for k=5,6
+  EMD remains lowest but SnowflakeNet has lower CD. At k=4 (20 cases), ours
+  CD/EMD ×100 = 2.3135/3.5442 versus SnowflakeNet 2.3318/4.0125.
+- Saved all rankings, selected IDs and method metrics in
+  `comparison/scannet_topk_sensitivity/results.json` and `statistics.csv`.
+  This is explicitly post-hoc GT-metric-driven sensitivity analysis, not an
+  unbiased benchmark; do not replace the full 44-case report with it.
+
+## 2026-11-08 — requested ScanNet best-two-per-category statistics (complete)
+
+- Selected two cases per category by ours CD-L1 ascending, breaking ties by
+  EMD and sample id. Applied the identical ten-case list to all five methods.
+  This is post-hoc GT-metric-based subset reporting, not inference or an
+  unbiased benchmark. Original ScanNet44 outputs/metrics are unchanged.
+- Saved selection, per-sample CSV, category/overall means and report under
+  `comparison/scannet_best2_per_category/`. Each method has exactly 10 rows.
+  Ours mean CD-L1/EMD ×100: 2.055413/2.999109 (fixed 2048-point protocol).
+
+## 2026-11-07 — KITTI/Waymo external comparisons (complete; verified 2026-11-08)
+
+- Final verification 2026-11-08: all five methods completed KITTI20 (100
+  outputs) and Waymo76 (380 outputs), including all ComPC jobs. Prediction
+  and partial hashes match metric records; all category/overall means agree
+  with per-sample CSVs. See `comparison/completion_audit.json`. Earlier
+  running/queued notes below are launch history, not current status.
+
+- User explicitly limited the expansion to KITTI20 and Waymo76. Keep the
+  ScanNet44 queue running; do not add Redwood, Custom or Aircraft.
+- Four methods: PoinTr, SnowflakeNet, AdaPoinTr, ComPC. Copy the latest verified
+  `workspace/sparse_observation_final` results as ours. Separate manifests,
+  inputs, intermediate predictions, receipts, plots and summaries under
+  `comparison/kitti/` and `comparison/waymo/`; share external model assets.
+- Before baseline inference, center on the observed bounding box, scale its
+  longest edge to one, and map KITTI's documented negative-Y up to positive-Y
+  with a proper rotation. Invert the transform for final outputs. Record the
+  transform; no complete GT, generated prior or ours geometry informs it.
+- These inputs have no paired complete GT. Evaluate partial→completion L1
+  and squared-L2 distances at fixed 16384 FPS prediction points, with explicit
+  raw and observed-diagonal-normalized units. No CD/EMD or MMD claims without
+  the required complete references. PCN checkpoints' pedestrian/other-vehicle
+  outputs are out-of-domain transfer, not category-trained baselines.
+- Verify inference, round-trip coordinates and offline evaluation before
+  scheduling the full 96-case run. Preserve ScanNet protocol and results.
+- Prepared all 96 cases with checked physical copies and invertible input
+  transforms; `preparation_verification.json` in each dataset directory.
+  PoinTr/SnowflakeNet/AdaPoinTr each finished KITTI20 + Waymo76 (288 outputs).
+  KITTI offline fidelity and matched-view plots completed; Waymo metrics/plots
+  continue in background. Dataset progress is `pretrained_progress.json`.
+- ComPC queued separately for KITTI on GPU1 (PID 3775246) and Waymo on GPU2
+  (PID 3775247), waiting for the existing ScanNet mainline scheduler 856810
+  to finish and release those GPUs. No LiDAR ComPC output yet. Existing
+  ScanNet ComPC GPU0 queue remains active. Full commands: `comparison/lidar_launch.json`.
+  The shared pretrained/evaluation supervisor is PID 3775245.
+- Observed in actual scores: PoinTr concatenates input points into its output,
+  so sparse cases can have nearly zero Fidelity despite poor hidden completion.
+  This limitation, precise L1/squared-L2 units and absence of complete-shape
+  metrics are documented in each dataset README. No metrics-based selection.
+
+## 2026-11-07 — offline output point-count ablation (complete)
+
+- User requested ours downsampled to PoinTr's native 16,384 output points.
+  Preserve the original 100,000-point outputs and all main comparison scores.
+- Freeze currently available paired cases and source/GT hashes under
+  `comparison/point_count_ablation/`. Compare direct 100k→2048 FPS with
+  100k→16384→2048 FPS using the existing independent seed policy and identical
+  GT samples; report CD-L1/EMD ×100 and three EMD repeats. No inference changes
+  or GT-based sample selection. Native output count and metric count are distinct.
+- Verify generated point counts, unchanged original hashes and paired means;
+  report sampling sensitivity rather than claiming geometry improved.
+- Completed and verified 27 frozen available cases (car6/chair8/lamp10/sofa3;
+  remaining cases unavailable at freeze time). Original vs downsampled paired
+  mean CD-L1/EMD ×100: 3.326025/5.090231 → 3.321439/5.079519.
+  Same-subset PoinTr: 2.657536/4.419624. All arms evaluated at 2048 points.
+  Results, per-case metrics, all 16384-point PLYs, source indices, frozen
+  evaluation arrays and runner copy are in `comparison/point_count_ablation/`.
+  `verification.json` confirms all original/GT hashes unchanged and counts.
+  Approximate CUDA EMD has repeat variability (maximum per-case range 0.047274);
+  the small aggregate difference does not establish a geometry improvement.
+
+## 2026-11-07 — external completion comparisons (complete; verified 2026-11-08)
+
+- Final verification 2026-11-08: ScanNet44 × five methods = 220 outputs
+  and metrics, with prediction/GT hashes and aggregate means verified.
+  Overall CD-L1/EMD ×100: ours 3.1312/4.9283, PoinTr 2.5218/4.1619,
+  SnowflakeNet 2.4498/4.0731, AdaPoinTr 2.9257/4.6416, ComPC 3.3017/5.2255.
+  Ours wins car/chair EMD but not overall; retain all results without selection.
+  Reports: `comparison/RESULTS.md`, `comparison/per_sample.csv`.
+
+- Requested baselines: PoinTr, SnowflakeNet, AdaPoinTr, ComPC. GenPC excluded
+  at user request. Store all sources, checkpoint provenance, inputs, native
+  predictions, coordinate transforms, logs and offline metrics in `comparison/`.
+- Initial scope follows the preceding report: retained ScanNet car (9) and
+  chair (8). The user deleted car_328, chair_scene0050_00_4 and
+  chair_scene0319_00_5 for poor quality; explicitly document this selected
+  subset rather than presenting it as a full benchmark.
+- Discover official implementations/checkpoints first. Use only partial data
+  for inference preprocessing; GT is offline-only. Freeze common evaluation
+  point counts and sampling across methods and rerun our metrics if needed.
+- SDS-Complete was requested then cancelled by the user: this dataset package
+  lacks original sensor calibration, depth/mask and ground plane. No adapted run.
+- Existing ScanNet scheduler/refinement continues independently. Preserve
+  current genpc dependencies and accepted archives. PoinTr, SnowflakeNet and
+  AdaPoinTr completed all 17 cases with strict official PCN checkpoint loading.
+  All three plus ours evaluated at fixed 2048 FPS points, 3 EMD repeats, x100;
+  `comparison/per_sample.csv` and `comparison/summary.json`. ComPC CUDA
+  dependencies compiled; exact Zero123-XL snapshot downloaded and all four
+  weight hashes verified. Sequential ComPC suite PID 3319169 on GPU0 is
+  running car_200 first (verified entering the 1000-step Zero123 optimization),
+  then remaining cases, with offline evaluation and
+  plots after each result. Status: `comparison/compc_progress.json`; full
+  launch command in `comparison/launch.json`. No ComPC result yet.
+  SDS-Complete cancelled before inference.
+
+- Scope revised by the user: exclude car_206, car_210, car_234 from all
+  methods and averages. Active manifest now has car6 + chair8 (14). Existing
+  outputs for these three moved to `comparison/excluded/`; original datasets
+  and accepted workspace results are unchanged. ComPC supervisor reloaded
+  the manifest while allowing the active car_200 worker to finish; current
+  supervisor is recorded in `comparison/launch.json`. Queue rechecks the
+  live manifest before launching each remaining case.
+
+- Expanded by user request to lamp10, sofa10, table10: 44 active cases total
+  (car6/chair8/lamp10/sofa10/table10). Inputs are physically copied under
+  `comparison/scannet/`. Existing excluded cases remain excluded. Evaluator
+  categories are derived from the manifest; missing mainline completions are
+  marked pending and copied only after their completion receipt appears.
+  ComPC queue reloads additions/exclusions after every case; current supervisor
+  is in `comparison/launch.json`, allowing the active car_132 worker to finish.
+  Verified: all three pretrained baselines completed and evaluated 44/44,
+  including all added lamp/sofa/table inputs. Mainline is currently 26/44
+  (lamp10 complete, sofa2, table0); pending outputs are not averaged as zero.
+  Automatic mainline synchronization PID 3479817 watches completion receipts,
+  updates offline metrics and plots as remaining outputs finish. Its launch
+  record is `comparison/mainline_sync_launch.json`. ComPC supervisor 3467699
+  waits for preserved car_132 then processes the expanded live manifest.
+
 ## 2026-11-07 — Redwood 01184 paired agent model comparison (stopped at user request)
 
 - Compare full fixed-camera prior generation, Image Gen, transparent Pixal/MoGe,
@@ -1714,3 +2283,44 @@ released object-completion route and its immediate maintenance work.
 - Redwood10 completed all fresh Astra-low runs and fusion; all ten verified
   and evaluated. Final summary: workspace/refinement_updated/redwood/summary.json.
   Only the last Waymo budget continuation remains active.
+
+## 2026-11-14 — Real Zero-shot teaser intermediates (active)
+- Export fresh ComPC Zero123 inference intermediates for fox and four Custom2 cases, using saved Gaussian renders as image conditioning, same-view camera offset and frozen local checkpoint. These are new visualization-only inference runs, not historical optimization traces. Preserve all existing experiment outputs. Save noisy latent decoding and actual denoised predictions plus provenance under comparison/custom_2/zero_shot_case_figures/real_diffusion/.
+
+## 2026-11-15 — Sketchfab paper figure selection
+- [x] Reserve `handheld_power_drill` for the teaser and remove its row from the Sketchfab paper comparison selection. Recompose the five-row bpy/Cycles panel grid at `comparison/blender_rendering/sketchfab/output/sketchfab_blender_comparison.{png,pdf}`; keep the drill PLY, individual renders, and original six-row figure under `comparison/blender_rendering/sketchfab/previous_with_drill_20261115/output/`.
+- [x] After user feedback, restore the pre-color Sketchfab Ours panels from `previous_color_prior_20261114/renders/` for the five paper cases via `figure_panel_overrides.json`. The final 5×7 PNG/PDF is at the same canonical output path. All 35 panel hashes match the pre-color figure, and its PNG is pixel-identical to that figure with only the drill row removed. The superseded colored five-row figure is preserved in `previous_color_five_row_20261115/output/`.
+
+- Chainsaw user changed acquisition to45°/15° (upper-left original board). Stopped30° workers and archived unfinished artifacts under previous_view_30_15; rebuild all inputs and same-input comparisons at45°/15°. Keep varied natural color; results pending.
+
+- User expands current chainsaw refinement to8 total rounds. Added explicit --custom-round-limit (default3 remains) and requested8 for this run; same conservative geometry/review rules. Drain current3-round pass, resume same carrier/history to8 before fusion/metrics/render.
+
+## 2026-11-15 — Chainsaw blade diagnostic
+- User reports skewed final blade. Audited fixed carrier slots and all accepted rounds without GT. Raw Pixal-to-registration is an exact similarity (affine-fit RMS7.1e-16, all singular values0.73676176), so registration did not bend the shape. Five accepted updates (1,3,4,5,6) all smooth RBF, despite plans requesting coherent rotation. Fixed diagnostic blade crop best-rigid residual grows0→0.00831→0.01429→0.02007→0.03025→0.03849; fusion0.03896. Blade remains approximately planar (plane RMS~0.0045); distortion is stretching/skew and transition near attachment rather than evidence of broad out-of-plane curvature. Candidate code prioritizes smooth before rigid; no explicit rigid-part shape preservation gate. Prior whole-board reviews missed this. Diagnostic artifacts workspace/custom2_chainsaw_20261115/diagnostics_blade/{check_stages.py,stages.png,measurements.json}. Outputs preserved; method correction not yet implemented.
+
+## 2026-11-15 — Refinement agent part-motion contract (active)
+- Added category-independent rigid_pose/shape_change/uncertain planning contract and structural invariants. Rigid plans cannot silently use smooth RBF; shape change requires explicit evidence and tries rigid alternatives first. Added numerical rigid-core identity check and fixed-initial cumulative shape diagnostics; reviewers see frozen initial geometry and attachment warning. Tests5 passed. Fresh autonomous Astra-low chainsaw experiment starts from identical saved registration,8-round budget, under workspace/custom2_chainsaw_20261115/refinement_agent_v11/chainsaw. Previous outputs preserved; validation pending.
+
+- v11 review correctly rejects an elongated housing transition and completion audit requests attachment-constrained rotation. Added generic planner-selectable fixed_pivot/free_rigid/uncertain attachment contract: first visible source attachment remains fixed while distal landmarks fit a proper rotation. Fresh v12 validation under refinement_agent_v12/chainsaw; v11 retained as ablation. No specimen-specific axes or GT constraints.
+
+- v13 adds observed-evidence uniform part similarity before flexible deformation, to correct erroneous prior sizes without shearing a straight/flat part. Planner history includes lifted3D landmark distances and rigid-vs-similarity residuals, with wrong-correspondence warning; syntheticviews explicitly not independent observations. Fresh8-round Astra-low validation refinement_agent_v13/chainsaw; noGT or case-specific motion constants.
+
+- v14 separates prior-only pivot_source hypothesis from measured correspondence handles, so missing partial connection cannot force invented target landmarks or premature stopping. v12/v13 prototypes superseded incomplete; artifacts retained. Fresh validation refinement_agent_v14/chainsaw. Current solver still permits free part translation; preserving an incorrect prior attachment is not mandatory.
+
+- v15 fixes external mounting pivot handling: a pivot can lie outside moving core on adjacent housing; intrinsic transition must rotate about that same pivot. New integration test verifies pivot remains exactly fixed and core distances preserved. v14 superseded incomplete after pivot/window gate failures. Fresh8-round validation refinement_agent_v15/chainsaw.
+
+- v15 finished eight autonomous rounds, fusion and offline metrics; frozen outputs under refinement_agent_v15/chainsaw. Fusion CD/EMD x100=1.900025/2.560968; structural visual validation remains pending.
+- v16 efficiency: explicit preferred solver plus compact planner history, retaining all review outcomes and latest two rounds of numerical evidence. Twenty focused tests passed. Replayed v15 round8 history serialization shrinks66916→39990 bytes (40.2%); this is not a measured runtime/token speedup. Fresh same-input eight-round Astra-low validation under workspace/custom2_chainsaw_20261115/refinement_agent_v16/chainsaw; pending.
+
+- User expands current v16 chainsaw budget to16 total rounds (2026-11-15). Drain the active eight-round worker, preserve full refinement/fusion/metrics under refinement_agent_v16/budget08_checkpoint, then resume same selected carrier/history to16 and regenerate fusion/offline metrics. Controller refinement_agent_v16/extend_to_16.py and budget_extension.json track the handoff. No human blade-length cue enters inference. Historical v15 round8 independently identified terminal shortfall and longitudinal extent mismatch; current v16 initially diagnoses pose and remains under validation.
+
+- v17 targets wasted correspondence rounds: validation now supplies nearby front-visible points consistent with every declared part window as explicit hypotheses (never silently moves handles), plus early lifted rigid/similarity diagnostics. Twenty-two focused tests pass. Replay of v16 rounds1–2 retains rejection and supplies alternatives for all three failed handles; no GT. Artifacts correspondence_feedback_replay/. Fresh eight-round Astra-low v17 validation launched separately; v16 sixteen-round continuation uses frozen_code/ to preserve its method. Quality/efficiency improvement not yet established.
+
+- v17 eight rounds completed with seven accepted updates (1–5,7,8), fusion and offline metrics verified by completion_status.json. User requests extending v17 to16 total due to remaining small residuals. Full eight-round checkpoint saved at refinement_agent_v17/budget08_checkpoint; resume same history/carrier, Astra-low, no human semantic cue; compare incremental partial fit and token cost.
+
+- v17 extended-budget run finished: stops at round10 under cap16, no accepted updates after round8. Verified SHA256 equality of both selected and fused clouds to budget08_checkpoint. Final100k cloud: refinement_agent_v17/chainsaw/fusion/observation_anchored_fused_100k.ply (texture and partial overlay siblings). Partial→refined mean0.00823886 vs v16 0.02701004; partial→fused mean0.00538440 vs0.02445997 (same coordinates, no GT). v17 round8 input/output tokens846754/15850; final987875/18713; v16 final589904/16021. Quality improves but token-efficiency target remains unmet; extra two rounds add143984 total tokens without geometry gain. V17 code retained as current implementation; broader generalization not established. Reports final_partial_comparison.json and refinement_efficiency_comparison.json.
+
+## 2026-11-15 — Axial part correction (v18, active)
+- Added explicitly planner-selected axial pose/scale operator for observation-supported longitudinal shape error. Principal axis from selected core, positive axial scaling, unchanged transverse scales, proper rotation, fixed-pivot/free movement. Reject numerically ambiguous axis and unidentifiable fits; existing geometry and visual gates unchanged. No category/GT constants. Twenty-six focused tests pass, including fixed external pivot and transverse-width invariance. Isolated continuation from v17 round10 under refinement_agent_v18/chainsaw, cap16 (six new rounds), Astra-low, no human semantic cue. Prior outputs preserved; validation pending.
+
+- v18 validation complete: continuation rounds11–14, accepted axial corrections at12 and13; stopped at14 under cap16. Final100k fusion and overlays verified under refinement_agent_v18/chainsaw/fusion. Partial→refined mean0.00823886→0.00662530 (-19.6%); fused mean0.00538440→0.00379638 (-29.5%); fused p900.01304120→0.00982178. Four extra planning rounds, nine extra total calls,317114 input+5924 output tokens (323038 additional); cumulative1329626 tokens. Shape review rejects larger candidate mounting distortion; remaining residual is not zero. Generic axial operator tested on synthetic geometry and this continuation; no claim of broader-category or cold-start efficiency validation.
